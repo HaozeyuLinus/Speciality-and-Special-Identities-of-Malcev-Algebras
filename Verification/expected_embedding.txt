@@ -1,0 +1,17 @@
+Six polarizations give the seven displayed differences.
+Sagle 18900 zero evaluations of lambda {(0, 0): 18900}
+01 945 zero evaluations of lambda {(0, 0): 945}
+23 945 zero evaluations of lambda {(0, 0): 945}
+124 105 zero evaluations of lambda {(72, 8): 60, (0, 0): 45}
+034 105 zero evaluations of lambda {(72, 8): 60, (0, 0): 45}
+Signed summands [0, 0, 0, 0, -72, 0, -72] value on P -144
+Context matrices by number of integral minors: [(1, 90), (2, 37)]
+Product of the gcds of selected determinants: 2^643 * 3^320
+Graded dimensions [7, 19, 87, 208, 57, 7, 1] total 386
+n words Sagle |det S| assoc with_O with_U joint |det A|
+1 1 0 1 1 1 1 1 1
+2 1 0 1 1 1 1 1 1
+3 3 0 1 2 3 3 3 3
+4 15 5 1 6 10 10 10 81
+5 105 61 2 24 44 44 44 564859072962
+6 945 735 226492416 120 204 209 210 202654687192158567544833099601918534366831911371145216
