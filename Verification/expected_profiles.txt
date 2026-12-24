@@ -1,0 +1,11 @@
+3 3 2  upper=78 tensor=70 joint=78 gap=0
+-4 2 2  upper=70 tensor=51 joint=69 gap=1
+-4 -2 -2  upper=83 tensor=51 joint=77 gap=6
+3 3 3  upper=201 tensor=186 joint=201 gap=0
+-4 3 2  upper=164 tensor=140 joint=164 gap=0
+-4 3 -2  upper=165 tensor=140 joint=164 gap=1
+-4 -3 -2  upper=183 tensor=140 joint=177 gap=6
+4 3 3  upper=437 tensor=420 joint=437 gap=0
+-4 -4 2  upper=345 tensor=312 joint=342 gap=3
+-4 -3 -3  upper=479 tensor=420 joint=470 gap=9
+-4 3 2 1  upper=1354 tensor=1260 joint=1354 gap=0
