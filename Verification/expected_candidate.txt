@@ -1,0 +1,2 @@
+-4 2 2 2 phi_support=7 before_final_reduction=255 after_final_reduction=0
+ upper=2029 tensor=1884 joint=2029 gap=0
