@@ -1,0 +1,2 @@
+Degree 6 words 945 exact coordinate comparisons 6615
+Degree 7 words 10395 exact coordinate comparisons 291060
