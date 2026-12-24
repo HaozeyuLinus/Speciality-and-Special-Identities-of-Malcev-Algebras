@@ -1,0 +1,2365 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,latexsym}
+\usepackage{mathtools,enumerate,booktabs,array,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\oddsidemargin=0.3in
+\evensidemargin=0.3in
+\topmargin=-0.2in
+\textwidth=15.6cm
+\textheight=23cm
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Speciality and special identities of Malcev algebras},
+ pdfauthor={Zeyu Hao and Liangyun Chen}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\AtBeginDocument{\lefthyphenmin=3\relax\righthyphenmin=3\relax}
+\hyphenation{Mal-cev Ja-co-bian Ja-co-bians al-ge-bra al-ge-bras}
+\clubpenalty=6000
+\widowpenalty=6000
+\renewcommand{\refname}{\sc References}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\kk}{\mathbb C}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Mal}{\operatorname{Mal}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\pol}{\mathcal P}
+
+\begin{document}
+
+\title[Speciality and special identities of Malcev algebras]{Speciality and special identities of Malcev algebras}
+
+\author{Zeyu Hao}
+\address{(Hao) School of Mathematics and Statistics \\Northeast Normal University\\Changchun, Jilin, 130024\\P.R. China}
+\email{haozeyu@nenu.edu.cn}
+
+\author{Liangyun Chen*}
+\address{(Chen) School of Mathematics and Statistics \\Northeast Normal University\\Changchun, Jilin, 130024\\P.R. China}
+\email{chenly640@nenu.edu.cn}
+
+\begin{abstract}
+In this paper, we prove that every free Malcev algebra over a field of
+characteristic zero is special. Consequently, all polynomial identities
+of the commutator algebras of alternative algebras follow from
+anticommutativity and the Malcev identity. We also prove that over
+any field of characteristic different from \(2\) and \(3\), every Malcev
+algebra in which all products of length at least seven vanish is
+special. This bound is sharp. We construct a seven-generator
+nonspecial nilpotent Malcev algebra of dimension \(386\) and class
+seven. It is a homomorphic image of a special nilpotent Malcev
+algebra, and each of its proper quotients is special. The kernel of
+its natural homomorphism into its universal alternative enveloping
+algebra is one-dimensional. The proofs use finite computations
+with integer matrices.
+
+\textit{Key words: Malcev algebra, alternative algebra, special identity, nilpotency}
+
+\textit{MSC2020: 17D10, 17D05, 17A50, 17A30}
+
+\thanks{*Corresponding author.}
+\thanks{This work is supported by the project of NNSF of
+	China (No. 12271085)}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Let \(k\) be a field of characteristic different from \(2\) and \(3\).
+An anticommutative algebra \(L\) over \(k\) is called a
+\emph{Malcev algebra} if
+\[
+ J(x,y,xz)=J(x,y,z)x,\qquad J(x,y,z)=(xy)z+(yz)x+(zx)y
+\]
+for all \(x,y,z\in L\). If \(C\) is an alternative algebra, then
+\(C^-\), the vector space \(C\) equipped with the commutator
+\([x,y]=xy-yx\), is a Malcev algebra. A Malcev algebra is called
+\emph{special} if it is isomorphic to a subalgebra of \(C^-\) for
+some alternative algebra \(C\).
+
+Malcev algebras were introduced by Mal'cev in 1955 in his study of
+analytic Moufang loops~\cite{Malcev}. The Poincar\'e--Birkhoff--Witt
+theorem implies that every Lie algebra can be embedded in the
+commutator algebra of an associative algebra. Mal'cev's speciality
+problem asks whether every Malcev algebra can be embedded in the
+commutator algebra of an alternative algebra. A closely related
+problem concerns the polynomial identities of these commutator
+algebras. A polynomial which vanishes in every \(C^-\) and is
+nonzero in the free Malcev algebra is called a \emph{special
+identity}, or an \(s\)-identity. Do Malcev algebras have
+\(s\)-identities?
+
+To see how the two problems are related, consider the free algebras. Denote by \(\Mal_k(X)\) and \(\Alt_k(X)\) the free Malcev
+algebra and the free alternative algebra on a set \(X\), respectively.
+We do not prescribe an identity element. The kernel of the natural
+homomorphism
+\begin{equation}\label{free-map}
+ \pi_X:\Mal_k(X)\longrightarrow\Alt_k(X)^-,\qquad x\longmapsto x
+ \quad(x\in X),
+\end{equation}
+consists of the classes of the polynomial identities of all \(C^-\).
+Indeed, every assignment of \(X\) to \(C\) extends to a homomorphism
+from \(\Alt_k(X)\) to \(C\). In particular, \(\pi_X\) is injective
+if and only if \(\Mal_k(X)\) is special. For an ideal \(K\) of \(\Mal_k(X)\), let \(\mathfrak a_K\) be the
+ideal of \(\Alt_k(X)\) generated by \(\pi_X(K)\). The speciality
+of the quotient \(\Mal_k(X)/K\) is equivalent to
+\[
+                  \pi_X^{-1}(\mathfrak a_K)=K .
+\]
+In fact, the map into \((\Alt_k(X)/\mathfrak a_K)^-\) is universal
+among homomorphisms from the quotient to alternative commutator
+algebras. The problem on identities is the case \(K=0\).
+
+Sagle~\cite{Sagle} developed the structure theory of Malcev algebras
+in 1961 and obtained a useful four-linear form of the Malcev identity.
+In characteristic zero the description of finite-dimensional simple
+Malcev algebras due to Kuz'min~\cite{Kuz} in 1968 gave a positive
+answer to the speciality problem for these algebras. The non-Lie
+case is closely related to the seven-dimensional algebra of traceless
+octonions. In 1979 Filippov~\cite{Fil79} exhibited nonzero nilpotent
+ideals in free Malcev algebras of rank at least five. His work on
+prime Malcev algebras in 1982 led to the speciality of semiprime
+Malcev algebras~\cite{Fil82,Pch}.
+
+Two polynomials \(h\) and \(g\) introduced by Filippov play an
+important role in the study of speciality. In 1983
+Filippov~\cite{Fil83} proved that \(L^2\) is special if \(L\)
+satisfies \(h=0\) and that the Jacobian ideal \(\mathcal J(L)\)
+is special if \(L\) satisfies \(g=0\). In 1988
+Sverchkov~\cite{Sve} proved that every algebra in the variety
+generated by the seven-dimensional simple non-Lie Malcev algebra
+is special. In the same year Filippov~\cite{Fil88} considered the
+intersection \(\mathcal Q(L)\) of \(\mathcal J(L)\) with the ideal
+generated by the values of \(h\). He proved that
+\(\mathcal Q(L)^3=0\) and that \(\mathcal Q(L)^2\ne0\) for a free
+algebra of rank at least ten. The speciality of the Jacobian ideal of an arbitrary Malcev
+algebra is attributed in~\cite{BFSS} to Filippov's work of
+1992~\cite{Fil92}.
+
+In 2000 Shestakov studied the universal alternative enveloping
+algebra by means of its associated graded algebra. He obtained a
+necessary condition for speciality from the Jordan product of
+a Jacobian and a commutator~\cite[Proposition~2]{Sh}. He proposed
+the relation
+\(J(x,y,z)=uv\) as a possible source of a counterexample. We use
+two vanishing products and two vanishing Jacobians in
+Section~\ref{quasi-sec}. In 2003 Pchelintsev~\cite{Pch}
+proved that every metabelian Malcev algebra is special.
+In 2004 P\'erez-Izquierdo and Shestakov~\cite{PS} constructed a
+universal nonassociative enveloping algebra with a
+Poincar\'e--Birkhoff--Witt basis. Every Malcev algebra embeds in
+the generalized alternative nucleus of this envelope under the
+commutator. The envelope itself need not be alternative. In 2010
+Bremner and Usefi~\cite{BU} computed the universal alternative
+envelope of the five-dimensional nilpotent non-Lie Malcev algebra
+and verified the injectivity of the natural map.
+
+For the problem on identities, Shestakov~\cite{Sh03} studied
+the free Malcev superalgebra on one odd generator in 2003.
+In 2006 Shestakov and Zhukavets~\cite{SZ} proved the speciality
+of Malcev superalgebras generated by one odd element and deduced
+that there are no fully skew-symmetric multilinear \(s\)-identities.
+In 2012 Shestakov and Kornev~\cite{SK} characterized the prime
+radical of a free Malcev algebra of rank greater than two in terms
+of universally Engelian elements. They also described it as the
+intersection of the Jacobian ideal with the ideal of stable
+identities of the split seven-dimensional simple Malcev algebra.
+Thus in characteristic zero every \(s\)-identity belongs to this
+radical. In 2014 Kornev~\cite{Kor} proved that the free Malcev
+algebra of rank three is special and described it as a subdirect
+product. In particular, there are no \(s\)-identities in three
+variables.
+
+In 2017 Buchnev, Filippov, Shestakov and Sverchkov announced a
+negative answer to the embedding problem in a conference
+abstract~\cite{Abstract17} and a lecture~\cite{BFSS}. The proposed
+example is a quotient of a free Malcev algebra by an ideal defined
+using Filippov's polynomial \(g\). Their argument involves a
+nonvanishing assertion for a polynomial of degree ten.
+In 2018 Shestakov described the construction in
+Malta~\cite{Malta} and announced the same conclusion in the
+abstracts of the Emil Artin International Conference~\cite{Emil}.
+In 2022 Kornev~\cite{Ko}, in his work on embeddings defined by
+other operations, still listed the speciality problem for the
+ordinary commutator as open. We examine the explicit polynomial in
+the 2017 abstract in Remark~\ref{candidate}. We obtain zero for the
+formula as printed. Our nonspecial algebra is constructed independently
+using a quasi-identity of degree seven.
+
+The main results of this paper are as follows.
+
+\begin{thm}\label{main}
+Let \(k\) be a field of characteristic zero. Then the homomorphism
+\(\pi_X\) in \eqref{free-map} is injective for every set \(X\).
+Consequently, all polynomial identities of commutator algebras of
+alternative algebras follow from anticommutativity and the Malcev
+identity.
+\end{thm}
+
+For an algebra \(L\), denote by \(L^{\langle d\rangle}\) the linear
+span of all products of length at least \(d\) in \(L\), with arbitrary
+association. We say that \(L\) is nilpotent of class \(c\) if
+\(L^{\langle c+1\rangle}=0\) and \(L^{\langle c\rangle}\ne0\).
+
+\begin{thm}\label{mainB}
+Let \(k\) be a field of characteristic different from \(2\) and \(3\).
+\begin{enumerate}[\rm (i)]
+\item There exists a seven-generator nonspecial Malcev algebra \(M\)
+of dimension \(386\) and nilpotency class seven over \(k\).
+It is a quotient of a finite-dimensional special Malcev algebra
+of nilpotency class seven.
+\item Every Malcev algebra \(L\) over \(k\) satisfying
+\(L^{\langle7\rangle}=0\) is special.
+\end{enumerate}
+Moreover, every proper quotient of \(M\) is special. The kernel of
+the natural homomorphism from \(M\) to the commutator algebra of
+its universal alternative enveloping algebra is
+\(M^{\langle7\rangle}\), which is one-dimensional.
+\end{thm}
+
+Write \(\mathsf S_k\) for the class of special Malcev algebras and
+\(\mathsf{Mal}_k\) for the variety of all Malcev algebras over \(k\).
+
+\begin{cor}\label{both}
+The class \(\mathsf S_k\) is not closed under homomorphic images
+if \(\operatorname{char} k\ne2,3\). In characteristic zero,
+\[
+ \mathsf S_k\ \subsetneq\ \operatorname{Var}(\mathsf S_k)
+                 \ =\ \mathsf{Mal}_k .
+\]
+\end{cor}
+\begin{proof}
+The first assertion follows from Theorem~\ref{mainB}\textup{(i)}.
+In characteristic zero every Malcev algebra is a homomorphic image
+of a free Malcev algebra, which is special by Theorem~\ref{main}.
+\end{proof}
+
+\subsection{Notation and a structural result}
+In Sections~\ref{scalars}--\ref{split} we work in characteristic
+zero and write \(\pi=\pi_X\). The free algebras and the maps
+between them are defined over \(\mathbb Q\). Extension of scalars
+commutes with the presentations by multilinear relations and
+preserves kernels. It therefore suffices to work over \(\kk\) on
+a countably infinite set of generators, since every polynomial
+involves only finitely many generators. We use polarization and
+restitution in these sections. A \(T\)-ideal is an ideal invariant
+under all endomorphisms of the free algebra. For such an ideal \(Y\),
+write \(Y(n)\) for its multilinear component on \(n\) distinct letters.
+
+We write products by juxtaposition and use the following notation.
+\[
+ \begin{aligned}
+ D(a,b,c)&=J(a,b,c)+3a(bc)=(ab)c-(ac)b+2a(bc),\\
+ L(a,b,c)&=\tfrac13D(a,b,c),\\
+ h(a,b,c,d)&=D(ab,c,d)d+D(ad,b,d)c .
+ \end{aligned}
+\]
+The identity \(h=0\) has degree five. Its polarization in \(d\)
+will also be denoted by \(h\), with five arguments. Our
+normalization of Filippov's other polynomial is given in
+\eqref{g}. We shall use the following multilinear form of the
+Malcev identity due to Sagle~\cite{Sagle}.
+\begin{equation}\label{sagle}
+ (ac)(bd)=((ab)c)d+((bc)d)a+((cd)a)b+((da)b)c .
+\end{equation}
+Write \(S(a,b,c,d)\) for the right side minus the left side.
+Indeed \(S(x,y,z,x)=J(x,y,z)x-J(x,y,xz)\). Conversely, set
+\[
+ H(a,b,c,d)=J(a,b,dc)+J(d,b,ac)-J(a,b,c)d-J(d,b,c)a .
+\]
+It vanishes by polarization, and expansion gives
+\(2S(a,b,c,d)=-H(a,b,c,d)-H(a,c,d,b)+H(a,d,b,c)\).
+These formulas hold in all the characteristics considered here.
+Another useful consequence is
+\begin{equation}\label{jac}
+ 2J(a,b,c)t=J(t,ab,c)+J(t,bc,a)+J(t,ca,b).
+\end{equation}
+For instance, expand the right side and use \eqref{sagle} on the
+products of two pairs. Thus the ideal generated by the Jacobians is
+their linear span. For a Malcev algebra \(B\), the Lie centre
+\(\{z\in B:J(z,B,B)=0\}\) is an ideal
+annihilating the Jacobian ideal. Indeed, for such \(z\), \eqref{jac}
+gives \(J(za,b,c)=J(zb,a,c)\). Symmetry in the first two letters
+\(a,b\) and skew symmetry in \(b,c\) force this expression to vanish.
+The annihilation follows by taking \(t=z\) in \eqref{jac}.
+
+Let \(V\) be the span of the free generators and write
+\[
+ M=\Mal(V),\qquad \cH=(h)_T,\quad \cJ=(J)_T,\quad
+ \cQ=\cH\cap\cJ,\qquad A=M/\cH .
+\]
+This intersection was studied by Filippov~\cite{Fil88}. The following
+description is the main step in the proof of Theorem~\ref{main}.
+
+\begin{thm}\label{structure}
+The \(T\)-ideal \(\cQ\) is generated by its components through degree ten.
+For \(n\geq8\), its multilinear component, tensored with the sign
+representation of \(S_n\), is the direct sum of the permutation
+module on the letters and the space of matrices
+\[
+  (m_{ij})_{1\leq i,j\leq n},\qquad
+  m_{ii}=0,\qquad m_{ji}=\eps_n m_{ij},\qquad
+  \eps_n=(-1)^{\binom{n-2}{2}},
+\]
+with simultaneous permutation of the indices. Both projections are
+realized by evaluations in commutator algebras of alternative algebras.
+In particular, \(\dim\cQ(n)=n(n+1)/2\) for \(n\geq8\).
+\end{thm}
+
+This paper is organized as follows. In Section~\ref{scalars} we
+embed \(A\) in an alternative commutator algebra. Since the free
+Lie algebra embeds in a free associative algebra, it follows that
+\(\ker\pi\subseteq\cQ\). In Sections~\ref{cov} and~\ref{red} we
+lift a scalar action on the Jacobian ideal and prove the generation
+assertion of Theorem~\ref{structure}. Sections~\ref{eval}--\ref{split}
+are devoted to two evaluations constructed from exterior powers
+and the proofs of Theorems~\ref{structure} and~\ref{main}.
+In Section~\ref{quasi-sec} we give a quasi-identity for special
+Malcev algebras. In Section~\ref{certificate} we use the same two
+evaluations, together with octonion evaluations, to construct a
+quotient violating this quasi-identity. Section~\ref{length} gives
+the sharp nilpotency bound and completes the proof of
+Theorem~\ref{mainB}. The finite calculations used for
+Theorem~\ref{main} are described in Appendix~\ref{app}.
+
+\section{Scalar Operators and the Speciality of \texorpdfstring{\(A\)}{A}}\label{scalars}
+
+Let \(O_7\) denote the imaginary octonions with the cross product,
+one half of the commutator, and \(O_3\) the imaginary quaternions
+with the same convention. Write \(b\) for the scalar product, so that
+multiplication in the unital composition algebra on imaginary elements
+is \(-b(x,y)+xy\). Alternativity gives
+\begin{equation}\label{cross}
+ L(x,y,z)=b(x,z)y-b(x,y)z,\qquad b(xy,z)=b(x,yz).
+\end{equation}
+For \(x=y\) the first formula follows from alternativity.
+The difference of its two sides is therefore skew in the first two
+arguments, and is also skew in the last two. Its cyclic sum is zero,
+so it is zero since \(3\) is invertible. These formulas give \(h=0\).
+
+\begin{lem}\label{finite}
+Through degree seven the identities of \(O_7\) hold in \(A\), and
+those of \(O_3\) hold in \(A/\cJ(A)\), where \(\cJ(A)\) denotes the
+Jacobian ideal of \(A\).
+\end{lem}
+\begin{proof}
+Appendix~\ref{app} gives the following upper bounds on the multilinear
+dimensions and identical lower bounds on the ranks of evaluations in
+\(O_7,O_3\), respectively.
+\[
+\begin{array}{c|rrrrrrr}
+ n&1&2&3&4&5&6&7\\\hline
+ A&1&1&3&10&34&120&454\\
+ A/\cJ(A)&1&1&2&6&14&36&90
+\end{array}
+\]
+The corresponding evaluation maps are therefore injective on these
+components.
+\end{proof}
+
+Put \(I=A^2\). For \(a,b',c,d\in A\) define
+\begin{equation}\label{B}
+ B(ab',c)d=
+ \tfrac16\bigl(D(ac,b',d)+D(ad,b',c)-D(ab',c,d)\bigr).
+\end{equation}
+Below we also use \(b\) as a letter when no confusion with the scalar
+product is possible. In \(O_7\) the right hand side is \(b(ab',c)d\)
+by \eqref{cross}. We explain why \(B:I\times A\to\End(A)\) is
+well-defined. The displayed expression is bilinear in the two factors
+of the first entry, hence respects relations inside either one.
+At the root it suffices to check anticommutativity, \eqref{sagle},
+and the polarized relation \(h=0\). Indeed, in the presentation by
+nonassociative words, a defining relation in a nonempty context is
+internal to one of the two factors. The three root checks, after
+evaluating on \(d\), have degrees \(4,6,7\). They hold by
+Lemma~\ref{finite} and the scalar formula. This proves the claim.
+Also \(B(r,s)=B(s,r)\) for \(r,s\in I\), by degree five. We use
+symmetric notation if at least one argument belongs to \(I\).
+
+For \(x,y\in A\) set
+\begin{equation}\label{T}
+ T_{xy}r=B(r,x)y+L(x,r,y),\qquad r\in I .
+\end{equation}
+Both \(B(r,x)\) on \(A\) and \(T_{xy}\) on \(I\) have image
+in \(I\), since their values are sums of products.
+On \(O_7\) the latter operator acts as \(b(x,y)\).
+The following identities will be useful. Here \(r\in I\),
+\(\alpha=B(ab,c)\), \(\beta=B(de,f)\), and other lower-case letters
+are in \(A\). Operators are composed from right to left.
+\begin{align}
+ \alpha(xy)&=(\alpha x)y=x(\alpha y),&
+ B(xy,z)&=B(yz,x),\label{b1}\\
+ T_{xy}&=T_{yx},&
+ T_{xy}T_{uv}&=T_{uv}T_{xy},\label{b2}\\
+ T_{xy}(rz)&=(T_{xy}r)z,&
+ T_{xy}(\alpha r)&=\alpha(T_{xy}r),\label{b3}\\
+ \alpha\beta&=\beta\alpha,&
+ T_{xy}\alpha&=B(\alpha x,y),\label{b4}\\
+ B(T_{xy}r,z)&=T_{xy}B(r,z),&
+ L(r,y,z)&=B(r,z)y-B(r,y)z.\label{b5}
+\end{align}
+All follow from Lemma~\ref{finite}. Indeed, replace \(r\) by a product
+and test equalities of operators on an additional letter in their
+domain. Upper bounds on the two degrees in successive lines are
+\((5,4),(4,6),(5,7),(7,6),(6,4)\), respectively. The scalar formulas
+verify every equality. When \(B\) is evaluated on a sum of products
+we use \eqref{B} on each product. This convention preserves total degree.
+
+\subsection{Adjoining the scalar products of generators}
+Let \(R=\Sym(\Sym^2 V)\), with \(t_{xy}=t_{yx}\) the bilinear
+generators of degree two. By \eqref{b2}, \(I\) is an \(R\)-module
+under \(t_{xy}\mapsto T_{xy}\). Define the graded \(R\)-module
+\begin{equation}\label{E}
+ E=\frac{(R\otimes V)\oplus I}
+ {\langle t_{xz}y-t_{xy}z-L(x,y,z):x,y,z\in V\rangle_R}.
+\end{equation}
+Here \(x\) denotes \(1\otimes x\). The vector space \(A\) is the
+direct sum \(V\oplus I\), by its grading.
+
+\begin{lem}\label{match}
+The natural map \(V\oplus I\to E\) is injective.
+\end{lem}
+\begin{proof}
+It suffices to verify that every syzygy among the terms
+\(t_{xz}y-t_{xy}z\) in \(R\otimes V\) gives zero on the corresponding
+terms \(L(x,y,z)\) in \(I\). First use distinct labels, each appearing
+once. Monomials correspond to pairings with one unpaired label.
+An elementary difference multiplied by a monomial is an oriented edge
+which exchanges that label with an entry in a pair. Reversing the edge
+negates its correction by skew symmetry of \(L\). Syzygies of the
+incidence matrix are spanned by cycles.
+
+We show that cycles are sums of cycles on at most seven labels with
+the remaining pairs fixed. Number the positions \(0,\ldots,2m\), with
+\(0\) unpaired, and group the others into pairs. A walk lifts to a
+sequence of transpositions \(s_i=(0\,i)\). A closed walk ends in the
+stabilizer of this pairing. The stabilizer is generated by flips within
+pairs and exchanges of two whole pairs. Each generator can be written
+in transpositions using just \(0\) and the positions in those pairs.
+Appending such words until the final permutation is the identity
+adds only cycles on at most five labels.
+
+For completeness the star transpositions have the presentation
+\[
+ s_i^2=1,\qquad (s_i s_j)^3=1,\qquad
+ [s_i s_j s_i,s_k]=1
+\]
+for distinct indices. In the presented group \(u_{ij}=s_i s_j s_i
+=s_j s_i s_j\) conjugates \(s_i,s_j\) to each other and fixes the other
+generators. For a final index \(q\) the right cosets of the subgroup
+on the earlier indices are represented by \(1,s_q,s_qs_i\), \(i<q\).
+Closure under multiplication on the right follows from
+\(s_qs_i s_q=s_i s_qs_i\) and, for distinct \(i,j<q\),
+\(s_qs_i s_j=s_q u_{ij}s_i=u_{ij}s_qs_i\).
+Induction bounds the order by \((q+1)!\), proving the presentation.
+An identity word is thus a product of conjugates of relators.
+In the projected edge chains the paths to and from each relator
+cancel. Each relator uses at most three paired positions, hence at most
+three whole pairs and the unpaired position.
+
+On such a small cycle the sum of the corrections, with the other
+participating pairs acting by \(T\), has degree at most seven. In
+\(O_7\) it telescopes by \eqref{cross}. It vanishes in \(A\) by
+Lemma~\ref{finite}. The fixed external pairs apply a common \(R\)-action.
+For repeated labels polarize a multihomogeneous syzygy and then
+identify the copies of each label, dividing by the product of their
+factorials. All these operations respect \eqref{B}--\eqref{T}.
+This proves injectivity.
+\end{proof}
+
+We next extend the product of \(A\) to \(E\) by \(R\)-bilinearity.
+For \(I\) this is compatible with the \(R\)-action by \eqref{b3}.
+For the relations of \eqref{E} the required check is
+\[
+ T_{xz}(yw)-T_{xy}(zw)=L(x,y,z)w,\qquad w\in A,
+\]
+which holds by degree four. Thus \(A\subset E\) as algebras.
+Since \(A\) generates \(E\) as an \(R\)-module, the polarized
+Malcev and \(h\) identities hold in \(E\).
+
+\subsection{The alternative algebra}
+Each \(\alpha=B(ab,c)\) extends \(R\)-linearly to \(E\).
+Use \eqref{b3} and
+\[
+ T_{xz}(\alpha y)-T_{xy}(\alpha z)=\alpha L(x,y,z),
+\]
+valid by degree six. Let \(C\) be the unital subalgebra of
+\(\End_R(E)\) generated by the action of \(R\) and these extensions.
+It is commutative by \eqref{b4}. Moreover its elements act by centroid
+operators by \eqref{b1} and \(R\)-bilinearity.
+
+Define \(B(x,y)=t_{xy}\) as an operator for \(x,y\in V\). Together
+with \eqref{B}, this specifies a symmetric form on \(A\) with values
+in \(C\). We verify its \(R\)-bilinear extension to \(E\).
+The action on \(I\) is respected by \eqref{b5}, tested on \(A\).
+For the vector relation in \eqref{E} the required equality is
+\begin{equation}\label{scalrel}
+ t_{xz}B(y,w)-t_{xy}B(z,w)=B(L(x,y,z),w).
+\end{equation}
+For \(w\in I\), apply the two sides to a letter of \(A\) and use
+degree six. If \(w\in V\), the left side is \(t_{xz}t_{yw}-t_{xy}t_{zw}\).
+On \(I\) the test has degree six. On a generator \(v\), the difference
+of the two monomials applied to \(v\) is a sum of edge corrections
+on five letters, since the matching graph is connected. This sum
+in \(I\) agrees with \(B(L(x,y,z),w)v\) by degree five and
+\eqref{cross}. This proves \eqref{scalrel}.
+
+The form is \(C\)-bilinear. For \(\alpha=B(ab,c)\) and \(x,y\in V\),
+\(B(\alpha x,y)=t_{xy}\alpha\) by \eqref{b4}. For \(r\in I\),
+\(B(r,\alpha y)=\alpha B(r,y)\) follows by moving \(\alpha\) through
+\eqref{B} using the centroid property. Also
+\(B(\alpha r,y)=\alpha B(r,y)\) follows by taking \(r=uv\) by linearity
+and using \(\alpha r=(\alpha u)v\) in \eqref{B}.
+These checks suffice on \(R\)-module generators.
+
+We now have on \(E\)
+\begin{equation}\label{crossE}
+ B(xy,z)=B(x,yz),\qquad L(x,y,z)=B(x,z)y-B(x,y)z .
+\end{equation}
+The first equality follows from \eqref{b1}. For the second, use
+\eqref{E} on three elements of \(V\), \eqref{b5} if the first
+entry belongs to \(I\), and \eqref{T} and skew symmetry if just one
+of the last two entries is in \(I\) and the other entries are in \(V\).
+If the first entry is in \(V\) and the other two in \(I\), the assertion
+is a degree-five check in \(A\). Extend by \(R\)-multilinearity.
+
+\begin{prop}\label{specialA}
+The relatively free algebra \(A\) is special. Consequently,
+\(\ker\pi\subseteq\cQ\).
+\end{prop}
+\begin{proof}
+On \(C\oplus E\) take \(C\) as central scalars acting on \(E\) and set
+\(x*y=-B(x,y)+xy\) for \(x,y\in E\).
+The associator is zero with a scalar input by the balancing just
+proved. On \(E\), \eqref{crossE} gives
+\(x(xy)=B(x,y)x-B(x,x)y\) and \(B(x,xy)=0\), yielding both
+alternative laws by expansion. The map \(x\mapsto x/2\) embeds
+\(A\) in the commutator algebra by Lemma~\ref{match}.
+Thus \(\ker\pi\subseteq\cH\), and \(\ker\pi\subseteq\cJ\)
+by the ordinary Lie embedding theorem.
+\end{proof}
+
+\section{Relations among Three-Dimensional Covariants}\label{cov}
+
+Set \(W=\kk^3\) with its standard orthogonal form and the compatible
+unit volume form. The generic vectors indexed linearly by \(V\) take values
+in \(W\), with coordinate ring \(S=\Sym(V\otimes W)\). The ring \(R\)
+acts by mapping \(t_{xy}\) to the scalar product of the corresponding
+vectors. Put
+\[
+ \cF_a=\Hom_{\mathrm O(W)}(\Lambda^a W,S)\quad(a=1,2),\qquad
+ \cF=\cF_1\oplus\cF_2,\qquad U=V\oplus\Lambda^2V,\quad \cD=R\otimes U.
+\]
+The form identifies duals on \(W\), and the volume form identifies
+\(\Lambda^2W\) with \(W\) up to a determinant twist. Thus \(\cF\)
+is an algebra of polynomial vector maps with pointwise cross product.
+Indeed the cross product contributes one determinant twist.
+The map \(\cD\to\cF\) takes the generators to the vectors and their
+pairwise cross products. Denote its kernel by \(Z\).
+
+\begin{lem}\label{syz}
+The map \(\cD\to\cF\) is onto. The module \(Z\) has homogeneous
+generators in degrees six and seven whose relations are generated in
+degrees eight and nine.
+\end{lem}
+\begin{proof}
+Take \(V\) finite-dimensional first. Apply Sam, Snowden and Weyman~\cite{SSW} with
+orthogonal dimension \(m=3\). We use formula (4.2), Section~4.4
+and Theorem~4.4, with the numbering of the preprint version. Taking the multiplicity of
+\(\Lambda^a W\) commutes with the Koszul homology for \(R\), since
+\(\mathrm O(W)\) is reductive and acts trivially on \(R\).
+Consequently the Schur modules in \(\Tor_i^R(\cF_a,\kk)\) are indexed
+by the partitions which the type \(D\) rule takes to \((1^a)\) with
+length \(i\), omitting those with too many rows for \(V\).
+
+Here are the first three steps of the rule. On the column lengths
+\((c_1,c_2,\ldots)\) the reflection \(s_0\) replaces the initial pair
+by \((4-c_2,4-c_1)\), and \(s_j\), \(j>0\), replaces
+\((c_j,c_{j+1})\) by \((c_{j+1}-1,c_j+1)\).
+The shifted list \((a-\tfrac32,-\tfrac52,-\tfrac72,\ldots)\)
+has distinct nonzero absolute values, so its stabilizer is trivial.
+The internal degree is the number of boxes of the partition, as is
+seen by the action of scalar matrices on \(V\).
+Starting at \((a,0,\ldots)\) and going backwards, the possible
+column lists are
+\[
+\begin{array}{c|c|c}
+ i&\text{column lengths}&\text{internal degree}\\ \hline
+ 0&(a)&a\\
+ 1&(4,4-a)&8-a\\
+ 2&(5,4-a,1)&10-a .
+\end{array}
+\]
+Indeed the first step must use \(s_0\) for length one. At length two
+the only possibility is \(s_0s_2\), with the rightmost reflection
+acting first. Two ordinary reflections cannot give a new decreasing
+list, by strict decrease of the shifted initial list. Applying an
+ordinary reflection to \((4,4-a)\) also fails. Applying \(s_1\) before
+\(s_0\) gives initial entries \(3-a,5\), and \(s_j\) for \(j>2\)
+would leave a negative entry. The displayed lists return to \((a)\)
+in the indicated lengths.
+
+The degree-zero free generators in homological grading are the vectors
+and their exterior pairs, by multiplicity one and the explicit nonzero
+maps above. The other two rows give the assertion by the minimal graded
+free resolution. Explicitly the presentation
+\(R\otimes(Z_6\oplus Z_7)\to Z\) is minimal, since \(R_1=0\)
+and \(Z\) is zero below degree six. Its kernel is generated in
+degrees eight and nine. Taking filtered direct limits of this natural
+presentation over finite sets of labels preserves exactness.
+\end{proof}
+
+\begin{lem}\label{EF}
+Evaluation on generic three-vectors gives an exact sequence of
+graded \(R\)-modules
+\[
+ 0\longrightarrow B_0\longrightarrow E\longrightarrow\cF
+ \longrightarrow 0,\qquad B_0=\cJ(A).
+\]
+The last arrow respects products.
+\end{lem}
+\begin{proof}
+On \(I\) use the original evaluation of bracket words, which intertwines
+\(T_{xy}\) with scalar multiplication by \eqref{cross}. The relation
+in \eqref{E} is respected by the same formula. This defines the
+evaluation and it is onto by Lemma~\ref{syz}. Its kernel contains
+\(B_0\) and lies in \(I\). In fact \(E/I\) consists of the odd
+symmetric powers of \(V\). More explicitly, the map
+\[
+ [t_{x_1x_2}\cdots t_{x_{2m-1}x_{2m}}y]\longmapsto
+ x_1\cdots x_{2m}y
+\]
+identifies the component of degree \(2m+1\) with
+\(\Sym^{2m+1}V\). All pairings with a fixed set of labels are
+identified by the edges of the connected matching graph, and
+polarization gives the assertion for repeated labels.
+Putting the vector indexed by \(v\) equal to \(\ell(v)u\), for a fixed
+unit vector \(u\) and variable \(\ell\in V^*\), kills \(I\) and
+separates these symmetric powers.
+
+By Lemma~\ref{finite} the kernel on \(I\) agrees with \(B_0\) through
+degree seven. In particular \(T_{xy}J(a,b,c)\) belongs to \(B_0\).
+Indeed, the statement in \(A/B_0\) is a degree-five identity, so it holds for
+arbitrary inputs. Thus \(B_0\) is \(R\)-stable. It is also an ideal of
+\(E\) because \(E=RA\). The quotient \(E/B_0\) is Lie and is spanned
+over \(R\) by \(U\), with \(x\wedge y\) represented by \(xy\).
+Indeed reduce right-normed Lie monomials from the innermost triple
+using \(x(yz)=L(x,y,z)=t_{xz}y-t_{xy}z\) on generators.
+In the sequence of surjections
+\(\cD\to E/B_0\to\cF\), the generators of the kernel of the
+composite already vanish in \(E/B_0\), by their degrees and the
+low-degree agreement. This proves the lemma.
+\end{proof}
+
+\section{Generation of the Intersection}\label{red}
+
+Let \(\cT\) be the \(T\)-ideal of \(M\) generated by \(\cQ(n)\)
+for \(n\leq10\). Put
+\[
+ P=M/\cT,\qquad N=\cJ(P),\qquad \rho:N\longrightarrow B_0 .
+\]
+The map \(\rho\) is induced by \(P\to A\) and is an isomorphism
+through degree ten. We use the following principle repeatedly.
+\emph{Two polynomials in the Jacobian ideal of degree at most ten
+which agree in \(A\) agree under every substitution in \(P\).}
+This follows directly from the definition of \(\cT\).
+It applies in particular when the difference alone is known to belong
+to the Jacobian ideal.
+
+The identities
+\[
+ J(h(\cdots),u,v)=0,\qquad h(\ldots,J(u,v,w),\ldots)=0
+\]
+hold in \(P\), by degree seven, with the latter insertion in any
+polarized slot. Hence the kernel of \(P\to A\) is in the Lie centre
+and annihilates \(N\) by \eqref{jac}. We have the well-defined maps
+\[
+ A\times N\longrightarrow N,\quad (a,r)\longmapsto \widetilde a r,
+ \qquad
+ j:A^3\longrightarrow N,\quad
+ j(a,b,c)=J(\widetilde a,\widetilde b,\widetilde c),
+\]
+where tildes are arbitrary lifts to \(P\). The values of \(j\) span
+\(N\). We will lift the scalar products from \(B_0\) to \(N\).
+
+\begin{lem}\label{exchange}
+There is an \(R\)-module structure on \(N\) making \(\rho\)
+\(R\)-linear. The preceding maps extend to \(R\)-multilinear maps
+\[
+ E\times N\longrightarrow N,\qquad j:E^3\longrightarrow N
+\]
+which under \(\rho\) give the product and Jacobian in \(E\),
+respectively.
+\end{lem}
+\begin{proof}
+Choose a multilinear polynomial \(W(x,y;a,b,c)\) of degree five in
+\(\cJ\) lifting \(T_{xy}J(a,b,c)\in B_0\). Such a lift exists by
+Lemma~\ref{EF}. In \(P\) it is symmetric in \(x,y\) and alternating
+in \(a,b,c\) by the low-degree principle. It depends only on the
+images in \(A\) of its arguments, since it is a sum of Jacobians of
+words. Indeed changing a lift changes the corresponding word by an
+element of the kernel of \(P\to A\), which belongs to the Lie centre.
+
+Write \(f\) as a sum of Jacobians. In this expression replace each
+\(J(u,v,w)\) by \(W(x,y;u,v,w)\). Denote the resulting sum by
+\(\widehat T_{xy}f\). We shall prove that it is independent of the
+chosen expression for \(f\). For a multilinear \(f\), a letter \(z\) of \(f\)
+and two fresh letters \(x,y\), we claim the exchange formula
+\begin{equation}\label{swap}
+ \widehat T_{xy} f(z)-\widehat T_{xz} f(y)=f(L(x,z,y))
+ \quad\text{in }P,
+\end{equation}
+where only the slot of \(z\) is shown.
+
+Consider one term. If \(z\) is an entire argument of the outer
+Jacobian, the formula follows from the vector relation
+\(t_{xy}z-t_{xz}y=L(x,z,y)\) in \(E\) by degree five, followed by
+substitution. If \(z\) occurs inside a product \(u(z)\), use
+\begin{equation}\label{wprod}
+ W(x,y;ab,c,d)=j(T_{xy}(ab),c,d),
+\end{equation}
+where arguments on the right are read in \(A\).
+This is a degree-six check in the Jacobian ideal, using
+\(R\)-multilinearity in \(E\). In \(A\) we have
+\[
+ T_{xy}u(z)-T_{xz}u(y)=u(L(x,z,y)),
+\]
+because the two products are in \(I\) and the equality holds in \(E\).
+This proves \eqref{swap} term by term.
+
+Suppose now that \(f=0\) in \(P\). Its substitutions are zero since
+\(\cT\) is fully invariant. By \eqref{swap} the provisional transform
+is fixed by exchanging \(y\) with any old letter, and it is fixed
+by exchanging \(x,y\). It is therefore fully symmetric. Its full
+symmetrization is zero. Indeed each individual term has a skew pair,
+either a bottom product in one argument or a pair of single arguments
+of \(W\). Thus \(\widehat T_{xy} f=0\). Multihomogeneous decomposition,
+polarization and restitution give the result for arbitrary relations,
+and \(x,y\) can now be specialized. Thus \(\widehat T_{xy}\) is well-defined.
+
+The resulting operators commute by testing on \(j(a,b,c)\) in
+degree seven. For this test expand \(W\) as a sum of Jacobians before
+applying the second operator. Their projections commute on \(B_0\).
+We thus have the required action of \(R\), written as multiplication
+by \(t_{xy}\). To check balancing for the action \(E\times N\to N\)
+it suffices to take \(r=j(a,b,c)\). The checks are
+\[
+ \begin{aligned}
+ t_{xy}(r d)&=(t_{xy}r)d,\\
+ (T_{xy}(uv))r&=(uv)(t_{xy}r),\\
+ L(x,y,z)r&=y(t_{xz}r)-z(t_{xy}r).
+ \end{aligned}
+\]
+They have degrees six, seven and six, respectively, using \eqref{jac}
+to expand \(rd\). They hold after projection into \(E\), so hold in
+\(N\). The action of \(\rho(r)\) on \(s\in N\) is the product \(rs\)
+in \(P\), since the kernel of \(P\to A\) annihilates \(N\).
+For \(j\) the balancing checks are exactly \eqref{wprod} on \(I\)
+and \eqref{swap} on a single input of the Jacobian. This proves
+the lemma.
+\end{proof}
+
+\begin{prop}\label{gen}
+We have \(\cQ=\cT\).
+\end{prop}
+\begin{proof}
+Let \(\eta:\cD\to E\) be the \(R\)-linear map on the vectors and
+their pairwise products. For \(z\in Z\) one has \(\eta(z)\in B_0\).
+Choose the homogeneous generators of \(Z\) in Lemma~\ref{syz}.
+Lift each of their images uniquely to \(N\) in the same degree.
+These lifts define an \(R\)-linear map \(b_0:Z\to N\). On a generating
+relation of degree eight or nine the resulting element of \(N\)
+projects to zero in \(B_0\) and hence is zero. In particular
+\(\rho b_0=\eta|_Z\).
+
+Form the graded module
+\[
+ E'=(\cD\oplus N)/\{(z,-b_0(z)):z\in Z\}.
+\]
+There is an embedding of \(N\) in \(E'\), with quotient \(\cF\).
+The map \(q:E'\to E\) induced by \(\eta+\rho\) restricts to \(\rho\)
+on \(N\) and induces the identity on \(\cF\). Thus we have
+a commutative diagram with exact rows
+\[
+\begin{array}{ccccccccc}
+ 0&\longrightarrow&N&\longrightarrow&E'&\longrightarrow&\cF&\longrightarrow&0\\
+ &&\downarrow\!{\rho}&&\downarrow\!{q}&&\Vert\\
+ 0&\longrightarrow&B_0&\longrightarrow&E&\longrightarrow&\cF&\longrightarrow&0 .
+\end{array}
+\]
+It follows that \(q\) is onto and is an isomorphism in degrees at
+most ten, since the same is true of \(\rho\).
+
+Define an \(R\)-bilinear anticommutative multiplication on \(E'\).
+For two elements of \(U=V\oplus\Lambda^2V\), take the unique lift of
+their product in \(E\), of degree at most four. For \(u\in E'\),
+\(r\in N\), set \(ur=q(u)r\) by Lemma~\ref{exchange}. This agrees
+with multiplication on \(N\). The graph relations against \(N\)
+hold by the definition using \(q\). Against \(U\) we need only check
+the generators of \(Z\). The difference projects to zero in \(E\)
+and has degree at most \(7+2=9\). Thus the product is well-defined
+and \(q\) preserves it.
+
+We check the polarized Malcev and \(h\) identities on \(U\) and \(N\),
+which generate \(E'\) over \(R\). On \(U\) the maximum degree is
+\(5\cdot 2=10\), so both follow by projection. If some input is in \(N\),
+mark one such input. In any bracket word follow the path from that
+input to the root. Each other branch acts through its image under
+\(q\), which is in \(A\), since the projections of the inputs are in
+\(A\). We may compute each of these branches in \(P\) with arbitrary
+lifts of the projected inputs. Thus the whole word is its value in
+\(P\) with the marked input kept in \(N\). Both identities follow,
+using \(h(\ldots,J,\ldots)=0\) for the second. This proves that
+the generators give a homomorphism \(A\to E'\).
+
+For \(u,v,w\in E'\) we have, with \(N\) identified with its image,
+\[
+ J_{E'}(u,v,w)=j(q(u),q(v),q(w)).
+\]
+On \(U\) this holds by degree six, and with a marked input in \(N\)
+it follows by the same path argument. Extend by \(R\)-trilinearity.
+The composite \(M\to A\to E'\to E\) is the original projection
+followed by the embedding of \(A\). It follows that \(M\to A\to E'\)
+sends every Jacobian of words to its class in \(N\). Since these
+Jacobians span \(\cJ\), every element of \(\cH\cap\cJ\) has zero
+class in \(N\). This is the required inclusion \(\cQ\subseteq\cT\).
+\end{proof}
+
+\section{Two Evaluations on Alternative Algebras}\label{eval}
+
+The construction and the evaluation formulas below are valid over
+any field of characteristic different from \(2\) and \(3\), after
+adjoining a primitive cube root of unity if necessary. We shall use
+them again in Sections~\ref{certificate} and~\ref{length}. The
+representation-theoretic arguments in Sections~\ref{init} and
+\ref{split} are in characteristic zero.
+
+Let \(d\) be a positive integer, \(Y\) a vector space of dimension
+\(d\), and \(\omega\) a primitive cube root of unity. Write \(P_i,Q_i\)
+for two copies of \(\Lambda^iY\), and \(Z_d\) for another copy of
+\(\Lambda^dY\). Set
+\[
+ C_d=Y\oplus\bigoplus_{i=0}^d(P_i\oplus Q_i)\oplus Z_d,\qquad
+ \lambda_i=\omega^{(-1)^i},\quad \mu_j=\lambda_{d-1-j}.
+\]
+Here the formula for \(\lambda_i\) is used for all \(i\in\mathbb Z\).
+For \(x\in Y,\ p\in P_i,\ q\in Q_j\) prescribe the ordinary products
+\[
+ px=p\wedge x,\quad xp=\lambda_i p\wedge x,\qquad
+ qx=q\wedge x,\quad xq=\mu_j q\wedge x
+\]
+in the corresponding next copies, with zero beyond degree \(d\).
+For \(i+j=d\) prescribe in \(Z_d\)
+\[
+ pq=c_i p\wedge q,\qquad qp=\lambda_i^{-1}c_i p\wedge q,\qquad
+ c_0=1,\quad c_{i+1}=(-1)^{d-i}\lambda_i^{-1}c_i .
+\]
+All other products are zero. In both orders of \(p,q\) the exterior
+factors in the formula are written with \(p\) first.
+
+\begin{lem}\label{altd}
+The algebra \(C_d\) is alternative.
+\end{lem}
+\begin{proof}
+For \((p,x,y),(x,p,y),(x,y,p)\) the associator coefficients against
+\(p\wedge x\wedge y\) are \(1,\lambda_i+\lambda_{i+1}=-1\) and
+\(\lambda_i\lambda_{i+1}=1\). The computation for \(q\) is the same.
+If \(i+j=d-1\) then \(\mu_j=\lambda_i\) and
+\((-1)^j c_{i+1}=-\lambda_i^{-1}c_i\). Against
+\(c_i p\wedge q\wedge x\) the coefficients are
+\[
+\begin{array}{c|rrrrrr}
+\text{order}&p,q,x&p,x,q&x,p,q&q,p,x&q,x,p&x,q,p\\\hline
+\text{coefficient}&-1&1&-1&1&-1&1.
+\end{array}
+\]
+Every remaining associator vanishes or is obtained by interchanging
+the two vector entries in one of the first cases. Thus the
+associator is alternating.
+\end{proof}
+
+Use the commutator product from now on, and write \(R_x\) for right
+multiplication. Let \(p_0=1\in P_0,\ q_0=1\in Q_0\), and put
+\[
+ b_i=\prod_{r=0}^{i-1}(1-\lambda_r),\qquad
+ b'_j=\prod_{r=0}^{j-1}(1-\mu_r).
+\]
+For a list \(X\) of \(i\) vectors, \(p_0 R_X\) is \(b_i\) times their
+exterior product, where \(R_X\) denotes successive right multiplications
+in the listed order. For \(i+j=d\) and lists \(X,Y'\) of lengths
+\(i,j\), respectively, we have
+\begin{equation}\label{ki}
+ [p_0R_X,q_0R_{Y'}]=k_i\, X\wedge Y',\qquad
+ k_i=b_i b'_{d-i}(1-\lambda_i^{-1})c_i\ne0,\qquad
+ \frac{k_{i+1}}{k_i}=(-1)^{d-i-1}.
+\end{equation}
+The last equality is for \(0\leq i<d\). The wedge denotes concatenation followed by exterior multiplication.
+In particular \(k_{d-1}=k_d\).
+Switching the two module generators, keeping their attached lists,
+multiplies the output by
+\(-(-1)^{ij} k_j/k_i=-(-1)^{\binom d2}\).
+
+On multilinear polynomials on an ordered label set of size \(n\),
+use the following two maps. We tensor the domain with \(\sgn\), so
+relabeling a displayed expression contributes the sign of the
+permutation.
+\begin{enumerate}
+\item In \(C_{n-1}^-\) put \(p_0\) in slot \(i\), and an ordered
+basis of \(Y\) in the remaining slots in increasing order.
+The coefficient of its wedge in \(P_{n-1}\), times the sign of
+\((i,\text{remaining labels})\) and divided by \(b_{n-1}\), is
+the coordinate \(\mathsf U_i\).
+\item In \(C_{n-2}^-\) put \(p_0,q_0\) in slots \(i,j\) respectively
+and use an ordered basis on the rest. The coefficient of its wedge
+in \(Z_{n-2}\), times the sign of \((i,j,\text{remaining labels})\)
+and divided by \((-1)^{n-2}k_{n-2}\), is \(\mathsf T_{ij}\).
+Set \(\mathsf T_{ii}=0\).
+\end{enumerate}
+A surviving word with one module input is a chain starting there.
+With two module inputs it must be a product of two such chains at
+the root, since \(YY=0\) and \(Z_d\) annihilates \(C_d\). These
+descriptions show that the outputs alternate in the remaining vector
+inputs, so both maps are equivariant with the indicated sign twist.
+By \eqref{ki} and the permutation sign,
+\(\mathsf T_{ji}=\eps_n\mathsf T_{ij}\).
+Denote the resulting matrix space by \(D_n\) and put
+\(w_{ij}=E_{ij}+\eps_n E_{ji}\) for \(i\ne j\), using matrix units.
+
+\subsection{Polynomials realizing the evaluations}
+Use Filippov's function in the normalization
+\begin{equation}\label{g}
+ \gamma(a;x,y,z,t)=J(D(xy,z,a),a,t)+J(D(xa,y,a),z,t).
+\end{equation}
+Write \(g(a,b;\ldots)\) for the coefficient of \(s\) after replacing
+the repeated \(a\) by \(a+sb\) in \eqref{g}. Thus \(g(a,a;\ldots)=2\gamma(a;\ldots)\).
+The polynomial belongs to \(\cQ\). Indeed it is a sum of Jacobians,
+and it vanishes in \(O_7\) by \eqref{cross}, since the terms
+involving \(b(xy,a)\) cancel. Apply Lemma~\ref{finite}.
+
+For a module element \(r\) and vectors \(b,x,y,z,t\) in \(Y\),
+the polarized expression is
+\begin{equation}\label{one}
+ g(r,b;x,y,z,t)=-4rR_bR_xR_yR_zR_t.
+\end{equation}
+In fact \(xy=xb=0\), \(D(xr,y,b)=-2rR_xR_yR_b\), and applying
+\(J(-,z,t)\) appends \(2R_zR_t\).
+Thus the \(\mathsf U\)-image of \(g(a,b;x,y,z,t)\) is a nonzero
+multiple of \(e_a-e_b\), by symmetry in \(a,b\) and the sign twist.
+For \(g(uv,b;x,y,z,t)\) it is a nonzero multiple of \(e_u+e_v\).
+Consequently we can choose a multilinear polynomial
+\[
+ p(i;x_1,\ldots,x_6)\in\cQ(7),\qquad \mathsf U(p)=e_i,
+\]
+alternating in the six other inputs. Take linear combinations of pair
+sums and average with sign over the other six labels.
+
+In what follows an ordered list of all the letters accompanying
+a formula means that the formula is multiplied by the sign of that
+list relative to the fixed ambient order. In particular the order
+convention does not alter the value when two passive inputs of the
+alternating polynomial \(p\) are interchanged. Define chains
+\begin{align}
+ F_{ij}&=p(i;x_1,\ldots,x_6)R_{x_7}\cdots R_{x_{n-2}} R_j
+ && (i,X,j),\quad n\geq8,\label{F}\\
+ G_{i;jk}&=p(i;x_1,\ldots,x_6)R_{x_7}\cdots R_{x_{n-3}} R_{jk}
+ && (i,X,j,k),\quad n\geq9,\label{G}
+\end{align}
+where \(i\) is the distinguished letter of \(p\), \(X\) lists
+all the passive letters and an empty string of
+operators is omitted. For now the order of \(X\) is part of the
+expression. We use \(i,j,k\) both as labels and as letters.
+
+\begin{lem}\label{detect}
+For every choice of the passive ordering we have
+\[
+ (\mathsf U,\mathsf T)(F_{ij})=(e_i,w_{ij}),\qquad
+ (\mathsf U,\mathsf T)(G_{i;jk})=(0,-w_{ij}-w_{ik}).
+\]
+Consequently the joint map on \(\cQ(n)\otimes\sgn\) is onto
+\(\kk^n\oplus D_n\) for \(n\geq8\).
+\end{lem}
+\begin{proof}
+The one-module evaluation is immediate from the choice of \(p\).
+In a nonzero two-module evaluation one input must occur in \(p\)
+at \(i\), the other in the final slot of \eqref{F} or the final pair
+of \eqref{G}. The normalized coefficient at \((i,j)\) for \(F\) is
+\(1\), since its unnormalized signed value is \((-1)^{n-2}k_{n-2}\).
+For \(G\) it is \(-1\), since the corresponding value is
+\((-1)^{n-3}k_{n-3}\) with \(d=n-2\). The entry at \((i,k)\)
+is the same, by skew symmetry in the last pair and the sign twist.
+For \(n\geq9\), pair sums of the \(w_{ij}\) for fixed \(i\) span
+all those units. For \(n=8\), \(\eps_n=-1\), and \(F_{ij}+F_{ji}\)
+has image \((e_i+e_j,0)\). These pair sums span \(\kk^n\).
+\end{proof}
+
+\section{Separation in the Initial Degrees}\label{init}
+
+\begin{lem}\label{low}
+There is no nonzero special identity of degree at most seven.
+\end{lem}
+\begin{proof}
+Write \(m_n,a_n,l_n\) for the multilinear dimensions of \(M,A,A/B_0\).
+Since \(M/\cJ\) is free Lie,
+\begin{equation}\label{dimQ}
+ \dim\cQ(n)=m_n-a_n-(n-1)!+l_n .
+\end{equation}
+Using Lemma~\ref{finite} and the upper bounds
+\(1,1,3,10,44,210,1112\) for \(m_n\) in Appendix~\ref{app}, we
+obtain zero through degree five, and upper bounds \(6,28\) in degrees
+six and seven. The \(\mathsf U\)-images above have dimensions at
+least \(5,7\), respectively.
+
+In degree seven the polynomials
+\(g(a,b;x,y,z,uv)\) have \(\mathsf U=0\). The last bracket needs
+a module input and the inner \(D\)-terms would then vanish.
+Their \(\mathsf T\)-matrices are nonzero scalar multiples of
+\[
+ (e_a-e_b)(e_u+e_v)^{\rm t}+(e_u+e_v)(e_a-e_b)^{\rm t}.
+\]
+The support and signs follow from the bracket \(uv\) and symmetry
+in \(a,b\) before twisting. At \((a,u)\) the contribution is
+\(-2J(p_0R_xR_yR_b,z,q_0R_v)\). Its coefficient against
+\(x\wedge y\wedge b\wedge z\wedge v\) is \(-2(k_4-k_3)\ne0\)
+by \eqref{ki} with \(d=5\).
+These matrices span a subspace of codimension one in \(D_7\).
+Indeed a symmetric zero-diagonal matrix orthogonal to all of them
+satisfies \(m_{au}-m_{bu}+m_{av}-m_{bv}=0\) for distinct indices.
+For fixed \(a,b\), taking all pairs \(u,v\) makes each difference
+zero, so the off-diagonal entries are constant.
+
+The possible kernel of \(\pi\) therefore has dimension at most one
+in either degree. There is no trivial representation in the untwisted
+multilinear component of an anticommutative algebra in degree
+at least two, by symmetrizing a bottom product. The sign representation
+in the kernel is excluded by Shestakov and Zhukavets~\cite{SZ}.
+\end{proof}
+
+\subsection{Signed profiles}
+For a list \(\nu=(\nu_1,\ldots,\nu_r)\) of nonzero integers with
+\(\sum|\nu_i|=n\), partition the \(n\) inputs into blocks of these
+absolute sizes. For any \(S_n\)-module \(B'\), write \(B'[\nu]\)
+for its subspace symmetric in each positive block and alternating
+in each negative block. This functor is exact by averaging.
+The following table gives upper bounds \(u\) on \(\dim M(n)[\nu]\),
+and lower bounds \(s,t\) on the ranks of the free associative
+commutator evaluation and of that evaluation together with \(O_7\),
+respectively. See Appendix~\ref{app}.
+\begin{equation}\label{profiles}
+\begin{array}{c|r|r|r|r}
+ \nu&u&s&t&u-t\\ \hline
+ (3,3,2)&78&70&78&0\\
+ (-4,2,2)&70&51&69&1\\
+ (-4,-2,-2)&83&51&77&6\\ \hline
+ (3,3,3)&201&186&201&0\\
+ (-4,3,2)&164&140&164&0\\
+ (-4,3,-2)&165&140&164&1\\
+ (-4,-3,-2)&183&140&177&6\\ \hline
+ (4,3,3)&437&420&437&0\\
+ (-4,3,2,1)&1354&1260&1354&0\\
+ (-4,-4,2)&345&312&342&3\\
+ (-4,-3,-3)&479&420&470&9
+\end{array}
+\end{equation}
+
+\begin{prop}\label{base}
+For \(n=8,9,10\), \((\mathsf U,\mathsf T)\) is an isomorphism
+\(\cQ(n)\otimes\sgn\to\kk^n\oplus D_n\).
+\end{prop}
+\begin{proof}
+Both evaluations used in the column \(t\) annihilate \(\cQ\),
+one by Jacobi and the other by \(h=0\). Thus \(\dim\cQ(n)[\nu]\le u-t\).
+These upper bounds are attained by the quotient of Lemma~\ref{detect}.
+Here are details of the count. On the twisted target we impose the
+opposite block signs. For \(n=8,9\) we count a letter and an oriented
+pair with antisymmetry, and for \(n=10\) a letter and an unordered
+pair. With all negative blocks the dimensions for three blocks
+are \(3+3=6\) in the skew case and \(3+3+3=9\) in the symmetric
+case, counting within-block pairs in the latter. For \((-4,2,2)\)
+one must select a point in each of the last two blocks, giving one.
+For \((-4,3,-2)\) only a skew pair in the middle block contributes,
+giving one. For \((-4,-4,2)\) one letter in the last block contributes
+one, and pairs meeting it and one other block contribute two.
+In every zero row the positive blocks demand more alternating
+positions than are available.
+
+It remains to see that these profiles detect every irreducible.
+By Frobenius reciprocity and the Pieri rule a positive block adds a
+horizontal strip and a negative block a vertical strip of the
+indicated size. The first profile in each degree covers every partition
+of at most three rows, by dominance over the balanced three-row
+partition. From any partition with at least four rows remove a vertical
+strip of length four, for instance at the bottom. In degree eight
+the remaining partitions of four have at most two rows or at most
+two columns. In degree nine the partitions of five are covered by
+\((3,2),(3,-2),(-3,-2)\). The additional shape needed beyond two
+rows or two columns is \((3,1,1)\). In degree ten the partitions of
+six dominating \((3,2,1)\) are covered by \((3,2,1)\), those of at most
+two columns by \((-3,-3)\), and the remaining \((3,1,1,1)\) by
+\((-4,2)\). Hence no irreducible can be left in the kernel.
+\end{proof}
+
+\section[Splitting a Letter]{Splitting a Letter and the Proof of Theorem~\ref{main}}\label{split}
+
+We prove that the chains of \eqref{F}--\eqref{G} satisfy in the
+free Malcev algebra all the linear relations suggested by their two
+evaluations. We keep the sign convention for ordered lists.
+
+\begin{lem}\label{passive}
+The chains \(F_{ij}\) and \(G_{i;jk}\) are independent of the order of
+their passive labels. Replacing a passive letter by a product of two
+new letters gives zero.
+\end{lem}
+\begin{proof}
+First observe that
+\begin{equation}\label{ann}
+ f\in\cQ(8),\quad \mathsf U(f)=0
+ \quad\Longrightarrow\quad fR_z=0\quad\text{in }M .
+\end{equation}
+Indeed both evaluations of \(fR_z\) in degree nine vanish. In the
+two-module evaluation the last letter must be a module input for
+a nonzero product, leaving a one-module evaluation of \(f\).
+The normalized one-module coefficients are independent of the choice
+of module or of the ambient dimension whenever the chain fits, since
+the right multiplications anticommute on either module and the common
+factor is nonzero. Apply Proposition~\ref{base}.
+
+In particular a product inserted in a passive slot of \(p\) gives
+zero after one further multiplication. Its one-module coordinates
+are all zero since the nonzero coordinate of \(p\) is at \(i\).
+Also, in ordinary notation without list signs, for \(|X|=6\),
+\begin{equation}\label{mark}
+ p(ab;X)R_z=\big(p(a;X)R_b-p(b;X)R_a\big)R_z .
+\end{equation}
+The expressions before \(R_z\) agree on one module input by moving
+one vector past six vectors. If the module input is in \(X\), both
+sides already give zero before \(R_z\). This proves \eqref{mark}
+by \eqref{ann}. These equalities in the free algebra permit arbitrary
+substitutions for \(z\).
+
+Let \(\Delta_l\) denote substitution of \(ab\) for the letter \(l\)
+in the sign twist. To fix orientations, take \(l\) first in the
+source order and \(a,b\) first in the target order, keeping the other
+labels in the same order. In a displayed list, replacing \(l\) in
+position \(r\) by \(a,b\) thus contributes the factor
+\((-1)^{r-1}\). Moving one letter past the preceding \(r-1\) letters
+has this sign, whereas moving two has sign \(+1\).
+By \eqref{mark}, splitting \(i\) in either chain gives a sum of two
+chains with distinguished letters \(a,b\), respectively, with the
+other new letter immediately after the six passive inputs of \(p\).
+The minus sign in \eqref{mark} is absorbed by interchanging \(a,b\).
+
+We prove order independence by induction, the cases through degree
+ten following from Proposition~\ref{base} and Lemma~\ref{detect}.
+The first six passive labels are interchangeable by construction.
+If a seventh is present, exchanging it with one of the first six
+changes the initial eight-letter expression by an element as in
+\eqref{ann}, since \(p\) has just the one prescribed coordinate.
+There is always a further multiplier. Thus the first seven passive
+positions are interchangeable.
+
+Consider an exchange of a passive label \(s\) in those seven positions
+with a later passive label \(t\). Fix the later list and the set of
+the first seven passive labels together with the distinguished one.
+Remove \(s\) from this set of eight and denote the remaining set by
+\(S\). For \(a\in S\), let \(d_a\) be the exchange difference with
+\(a\) distinguished, the first seven passive labels being
+\((S\setminus\{a\})\cup\{s\}\). This is unambiguous by the freedom
+just proved. For distinct \(a,b\in S\), start with the shorter chain
+whose distinguished letter is \(l\), whose first six passive letters
+are \((S\setminus\{a,b\})\cup\{s\}\), and with the same later list.
+The corresponding exchange difference is zero by induction.
+Apply \(\Delta_l\). The preceding description gives \(d_a+d_b=0\).
+All pair sums being zero, every \(d_a\) vanishes. Such exchanges
+generate all passive permutations. Finally any passive letter may
+now be placed inside \(p\), proving the assertion about substitution.
+\end{proof}
+
+For \(n\geq9\) put, initially with two auxiliary labels \(k,l\),
+\begin{equation}\label{Bij}
+ B_{ij}=-\tfrac12\big(G_{i;jk}+G_{i;jl}-G_{i;kl}\big).
+\end{equation}
+All displayed labels within one list of indices are distinct.
+The subscripts distinguish these polynomials from the form of
+Section~\ref{scalars}.
+
+\begin{lem}\label{rows}
+The value of \(B_{ij}\) is independent of its auxiliary labels.
+In the free Malcev algebra, for every \(n\geq9\),
+\begin{equation}\label{matrix}
+ G_{i;jk}=-B_{ij}-B_{ik},\qquad
+ F_{ij}-B_{ij}=F_{ik}-B_{ik},\qquad
+ B_{ji}=\eps_n B_{ij}.
+\end{equation}
+\end{lem}
+\begin{proof}
+The claims hold in degrees nine and ten by the two evaluations.
+For independence of the auxiliary labels and the second equality,
+regard each proposed difference in a single row \(i\), with at most
+five column labels fixed. By Lemma~\ref{passive} and \eqref{mark},
+\[
+ \Delta_i F_{ij}=F_{aj}+F_{bj},\qquad
+ \Delta_i G_{i;jk}=G_{a;jk}+G_{b;jk}.
+\]
+Consequently, if a difference is zero in degree \(n\), splitting
+the row letter gives the sum of the differences for any two possible
+row labels in degree \(n+1\), with the column labels fixed.
+There are at least three possible rows. Taking pair sums proves both
+claims by induction. The first equality in \eqref{matrix} follows by
+adding the two defining expressions in \eqref{Bij} with the same
+four labels, using \(G_{i;jk}=G_{i;kj}\).
+
+For \(m\notin\{i,j\}\), we have \(\Delta_m B_{ij}=0\), by choosing
+auxiliaries avoiding \(m\). Using the second equality of \eqref{matrix}
+and splitting the last label of \(F_{ij}\) gives
+\begin{equation}\label{last}
+ \Delta_j B_{ij}
+   =\Delta_j(F_{ij}-F_{ik}+B_{ik})
+   =(-1)^{n-1}G_{i;ab}
+   =(-1)^n(B_{ia}+B_{ib}).
+\end{equation}
+On the other hand \(\Delta_j B_{ji}=B_{ai}+B_{bi}\).
+If the symmetry assertion holds in degree \(n\), its split therefore
+gives
+\[
+ (B_{ai}-\eps_{n+1}B_{ia})+(B_{bi}-\eps_{n+1}B_{ib})=0,
+ \qquad \eps_{n+1}=(-1)^n\eps_n .
+\]
+Again the vanishing of all pair sums proves the assertion in the
+next degree.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{structure} and~\ref{main}]
+By Proposition~\ref{gen}, in each degree above ten the multilinear
+component of \(\cQ\) is spanned by relabelings of single letter
+splittings and right multiplications from the preceding degree.
+Indeed a multilinear consequence is obtained by inserting disjoint
+words in a generator and putting the result in a binary context.
+One can build this tree one vertex at a time, by adjoining a fresh
+letter at the root or by splitting a leaf. Polarization reduces general
+consequences to these ones.
+
+In degree ten the \(F_{ij},B_{ij}\) span by Proposition~\ref{base}
+and their evaluations. Their span is stable under splitting by
+Lemma~\ref{passive}, \eqref{mark}, \eqref{matrix} and \eqref{last}.
+Right multiplication of \(F\) gives an \(F\) up to the orientation
+sign. For a new letter \(z\), the chain \(G_{i;jk}R_z\) is obtained,
+up to sign, by splitting the last passive letter of \(F_{iz}\)
+into \(jk\). It is therefore zero by Lemma~\ref{passive}. The same holds for \(B_{ij}\).
+This proves spanning in every higher degree.
+
+By Lemma~\ref{rows} we need at most one \(F_{ij}-B_{ij}\) per row
+and one \(B_{ij}\) per unordered pair, so
+\(\dim\cQ(n)\leq n+\binom n2\). The two alternative evaluations
+attain this bound. Together with Proposition~\ref{base} this proves
+Theorem~\ref{structure}. In particular the two evaluations separate
+\(\cQ(n)\) for \(n\geq8\). Now use Proposition~\ref{specialA} and
+Lemma~\ref{low}. This proves Theorem~\ref{main}.
+\end{proof}
+
+\begin{cor}\label{few}
+For \(n\geq8\), a homogeneous polynomial of degree \(n\) belonging
+to \(\cQ\) on fewer than \(n-2\) generators vanishes in \(M\).
+\end{cor}
+\begin{proof}
+Before undoing the sign twist, the two \(S_n\)-modules in
+Theorem~\ref{structure} are quotients of sums of modules on ordered
+pairs of distinct letters. Use the equivariant maps \((i,j)\mapsto e_i\) and
+\((i,j)\mapsto w_{ij}\). The pointwise stabilizer of such a pair
+is \(S_{n-2}\). Thus after undoing the twist all constituents have
+at least \(n-2\) rows, by the branching rule. The result follows
+by polarization, or equivalently by the vanishing of the corresponding
+Schur functors on fewer than \(n-2\) generators.
+\end{proof}
+
+\begin{cor}\label{rankfour}
+Let \(B\) be a free Malcev algebra on at most four generators
+over a field of characteristic zero. Then \(\cQ(B)=0\).
+\end{cor}
+\begin{proof}
+Identify \(B\) with the subalgebra of \(M\) on the chosen free
+generators. The retraction killing the other generators shows that
+\(\cQ(B)=B\cap\cQ\). The assertion holds through degree five by \eqref{dimQ} and in
+degrees at least eight by Corollary~\ref{few}. It suffices to treat
+a multilinear element of \(\cQ(n)\), \(n=6,7\), evaluated at at most
+four distinct generators, by polarization. Average this element over
+the permutations of the places assigned the same generator. The
+value is unchanged.
+
+In degree six use \(\mathsf U\) alone, and in degree seven use
+\((\mathsf U,\mathsf T)\). Each coordinate is alternating in at
+least five places. It vanishes on the average, since among those
+places there are two assigned the same generator. In each degree
+the kernel of the indicated map on \(\cQ(n)\) has dimension at
+most one, by the estimates in the proof of Lemma~\ref{low}.
+In the untwisted module such a kernel, if nonzero, affords the
+sign representation since the trivial representation is absent.
+The average is fixed by a transposition and hence is zero.
+\end{proof}
+
+For the free algebra \(B\) of Corollary~\ref{rankfour}, consider
+Filippov's ideal \(K(B)\) defined in~\cite[pp.~600--601]{Fil79}.
+It is the intersection of the Jacobian ideal with the ideal generated
+by all values of \(h\) and \(g\). After relabeling, the polynomials
+in formulas \((6')\) and \((7')\) of that paper are \(2h\) and
+\(2\gamma\), respectively. Since \(g\in\cH\) by
+Section~\ref{eval}, we have \(K(B)=\cQ(B)\). Corollary~\ref{rankfour}
+therefore answers Filippov's question~\cite[p.~613]{Fil79}
+affirmatively in characteristic zero.
+
+\begin{rem}[The degree-ten expression]\label{candidate}
+We use the notation of \eqref{g} to write the expression printed
+in~\cite[pp.~18--19]{Abstract17} as
+\[
+ \phi_{bc}(x)=D(bc,bc,x)-D(b,xc,bc),\qquad
+ S_{10}=\operatorname{Alt}_{x,y,z,t}\gamma(a;\phi_{bc}(x),y,z,t).
+\]
+Here \(S_{10}\) denotes their \(S\), and the alternation is the signed
+sum over the four indicated letters. Every summand belongs to \(\cQ\), has degree ten, and uses
+at most seven letters. Thus each summand is already zero by
+Corollary~\ref{few}. A direct check uses Proposition~\ref{base}
+alone. Polarize the two occurrences each of \(a,b,c\). After the
+sign twist this vector is skew under three disjoint transpositions.
+Every point and every ordered pair of labels is fixed by at least
+one of the three, so every evaluation coordinate vanishes.
+
+The abstract uses our normalization. The accompanying slides
+\cite[slides 12, 15 and 16]{BFSS} use \(12D_{\rm slides}=J+3a(bc)\). Our \(D\) is
+\(12D_{\rm slides}\), and the expression above is \(144\) times
+the expression in the slides. This factor is invertible both in
+characteristic zero and modulo \(251\). For the formula as printed,
+the vanishing above disagrees with the nonvanishing assertion
+in~\cite[p.~19]{Abstract17} and Lemma~3 of~\cite{BFSS}. Appendix~\ref{app} gives a separate check over the field of
+\(251\) elements. Our proof of Theorem~\ref{main} uses
+neither that assertion nor any conclusion about the quotient
+discussed there. The calculation concerns the displayed polynomial
+alone and leaves the speciality of that particular quotient undecided.
+\end{rem}
+
+\section{A Quasi-identity for Special Malcev Algebras}\label{quasi-sec}
+
+From now on \(k\) is an arbitrary field of characteristic different
+from \(2\) and \(3\). We retain the definitions of \(J,D\) and the
+polynomial \(S\) in \eqref{sagle}. The arguments for the embedding
+problem of quotients will use the explicit algebras \(C_d\) from
+Section~\ref{eval}. They are independent of the proof of
+Theorem~\ref{main}. We first derive a quasi-identity by polarizing
+the Jordan product relation used by Shestakov~\cite{Sh}.
+
+Write \(x_0,\ldots,x_6\) for seven elements. For brevity put
+\(p_{ij}=x_ix_j,\ j_{ijk}=J(x_i,x_j,x_k)\), and
+\[
+ [ijk\mid ab\mid cd]_D=D(j_{ijk},p_{ab},p_{cd}).
+\]
+The order of the indices in this notation is part of the formula.
+Define
+\begin{equation}\label{P}
+\begin{aligned}
+ \pol={}&[456\mid03\mid12]_D+[245\mid03\mid16]_D+[146\mid03\mid25]_D\\
+         &-[346\mid05\mid12]_D-[234\mid05\mid16]_D\\
+         &+[045\mid12\mid36]_D+[014\mid25\mid36]_D .
+\end{aligned}
+\end{equation}
+
+\begin{prop}\label{quasi}
+Every special Malcev algebra satisfies
+\begin{equation}\label{implication}
+ \boxed{\quad p_{01}=p_{23}=j_{124}=j_{034}=0
+       \quad\Longrightarrow\quad \pol=0.\quad}
+\end{equation}
+\end{prop}
+
+We give the details, since the placement of the pairs in
+\eqref{P} is essential. Inside \(A\) let \(u\circ v=(uv+vu)/2\),
+write \((u,v,w)=(uv)w-u(vw)\), and interpret all Malcev products
+as commutators.
+
+\begin{lem}\label{alt}
+In every alternative algebra,
+\begin{align}
+ J(x,y,z)\circ [x,y]&=0,\label{basic}\\
+ 12\big((n\circ p)\circ q-(n\circ q)\circ p\big)&=D(n,p,q).
+ \label{difference}
+\end{align}
+\end{lem}
+\begin{proof}
+Alternation of the associator gives \(J(x,y,z)=6(x,y,z)\)
+and \([u\circ v,y]=[u,y]\circ v+u\circ[v,y]\).
+The middle Moufang identity \((xy)(zx)=(x(yz))x\) gives
+\((x,xy,z)=(xy,z,x)=(x,y,z)x\).
+By left alternativity,
+\[
+ (x^2,y,z)=x(x,y,z)+(x,xy,z).
+\]
+Thus \(J(x^2,y,z)=2x\circ J(x,y,z)\).
+Replace \(x\) by \(x^2\) in
+\([J(x,y,z),y]=J(x,y,[y,z])\), the Malcev identity with the
+first two arguments interchanged. Subtract the Jordan product of
+\(2x\) with the original equality. The result is
+\(2[x,y]\circ J(x,y,z)=0\). Finally four times the difference
+in parentheses in \eqref{difference} expands to
+\([n,[p,q]]+2(n,p,q)\), proving the second formula.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{quasi}]
+For disjoint pairs of labels \(p,q\), let \(r\) be the complementary
+triple in increasing order. For a pair \(p=ij\) in increasing
+order write \(X_p=p_{ij}\). In this notation put
+\[
+ F(p,q)=\sgn(rpq)\,(j_r\circ X_p)\circ X_q .
+\]
+The sign is that of the concatenation relative to \(0123456\).
+Here both pairs are sorted before evaluating the formula.
+For distinct \(a,b,c,d\) outside \(q\) we have
+\[
+ B(abcd;q)=F(ab,q)+F(cd,q)-F(ac,q)-F(bd,q)=0 .
+\]
+Indeed polarize \eqref{basic} in \(x,y\) using \(x_a,x_d\) for \(x\)
+and \(x_b,x_c\) for \(y\), and take \(z\) to be the remaining
+letter outside \(a,b,c,d,q\). Multiplication by \(X_q\) in the
+Jordan product and a common sign give the displayed equality.
+
+Under the hypotheses of \eqref{implication} use the following six
+instances of this relation. In the right column write
+\(r/p/q=(j_r\circ X_p)\circ X_q\) with no permutation sign. Terms
+containing one of the four zero factors are omitted.
+\[
+\begin{array}{r|l}
+ -B(1265;03)&-456/12/03-245/16/03-146/25/03\\
+  B(1263;05)& 346/12/05+234/16/05\\
+  B(0356;12)& 456/03/12-346/05/12-045/36/12\\
+ -B(0352;16)& 245/03/16-234/05/16\\
+  B(0136;25)&-014/36/25+146/03/25\\
+ -B(0152;36)& 014/25/36+045/12/36
+\end{array}
+\]
+Here the slash notation denotes a single term throughout.
+Summing the right column gives seven differences. By
+\eqref{difference} their sum is \(\pol/12\).
+\end{proof}
+
+\section{A Nonspecial Nilpotent Malcev Algebra}\label{certificate}
+
+Let \(F\) be the free anticommutative algebra on \(x_0,\ldots,x_6\).
+We construct a functional \(\lambda\) supported on the component
+of multidegree \((1,1,1,1,1,1,1)\). Its values on words are integers.
+They may be read in \(k\) via the unit map. The construction is
+given explicitly so that the nonvanishing argument requires only
+finite sums, products and comparisons of integers.
+
+For a nonempty subset \(I\) of the labels put \(m(I)=\sum_{i\in I}2^i\).
+Write \(\cW(I)\) for the binary words on \(I\) using each label once and
+oriented at every node by putting the child of smaller mask \(m\)
+on the left. Recursively interchanging the children, with a minus sign
+for every interchange, reduces a multilinear word to a signed member
+of \(\cW(I)\). These oriented words form a basis in that multidegree.
+Write \(E=\{0,\ldots,6\}\). We have \(|\cW(E)|=11!!=10395\).
+
+\subsection{The first summand}
+Use the seven-dimensional vector space with basis \(e_1,\ldots,e_7\)
+and the skew product given by the oriented triples
+\begin{equation}\label{fano}
+ 123,\quad145,\quad176,\quad246,\quad257,\quad347,\quad365.
+\end{equation}
+For each cyclic permutation of a triple \(ijk\), take \(e_i e_j=e_k\).
+For \(v=v_0\cdots v_6\) with entries in \(\{1,\ldots,7\}\), let
+\(o_v(w)\) be the sum of the coordinates of
+\(w(e_{v_0},\ldots,e_{v_6})\). This is \(0,1\) or \(-1\).
+Use the following five weighted tuples.
+\[
+\begin{array}{c|rrrrr}
+ v&1214635&1124347&1124257&1112224&1124737\\\hline
+ c_v&-1&2&-2&2&-2
+\end{array}
+\]
+Let \(\alpha=(0\,1)(2\,3)\), \(\beta=(0\,2)(1\,3)\),
+\(\gamma=(5\,6)\), acting on positions of \(v\). Set
+\begin{equation}\label{omega}
+ \Omega(w)=\sum_v c_v\!
+   \sum_{a,b,c\in\{0,1\}}(-1)^{a+b+c}
+              o_{\alpha^a\beta^b\gamma^c v}(w).
+\end{equation}
+
+\subsection{The second summand}
+For a binary word \(w\), define a list \(\cC(w)\) of signed strings.
+For one letter \(i\) use the single entry \((1,i)\).
+For \(w=AB\) apply both of the following rules, starting with an
+empty list.
+\begin{itemize}
+\item If \(B\) is a letter, include \((c,sB)\) for every
+\((c,s)\in\cC(A)\).
+\item If \(A\) is a letter, include \((-c,sA)\) for every
+\((c,s)\in\cC(B)\).
+\end{itemize}
+These are the possible readings of \(w\) as a left-normed product,
+allowing a sign for interchanging the children. Put
+\[
+ u=(-1,1,1,-1,0,0,0),\qquad v=(0,0,0,0,2,-1,-1),\qquad
+ \eta_j=(-1)^{j(j-1)/2}.
+\]
+For \(w=AB\in\cW(E)\) define
+\begin{equation}\label{theta}
+\begin{aligned}
+ \Theta(w)={}&\sum_{(c,is)\in\cC(w)} c\,u_i\,\sgn(is)\\
+ &+\sum_{\substack{(c,is)\in\cC(A)\\(d,jt)\in\cC(B)}}
+ cd\,\eta_{|t|}(u_i v_j+u_j v_i)\,\sgn(ijst).
+\end{aligned}
+\end{equation}
+In this formula \(i,j\) are the first letters and \(s,t\) are the
+remaining strings, possibly empty. The two summands record products
+with one distinguished starting letter and products of two chains
+with distinguished starting letters. Finally let
+\begin{equation}\label{lambda}
+ \lambda(w)=\Omega(w)-9\Theta(w)\qquad (w\in\cW(E)).
+\end{equation}
+Extend by the orientation rule and linearity, and set \(\lambda=0\)
+on all other multidegrees.
+
+\subsection{The two evaluations in degree seven}
+The summands of \(\lambda\) can be expressed in terms of the
+alternative algebras used in the proof of Theorem~\ref{main}.
+The product in \eqref{fano} is half the commutator on the
+imaginary octonions. Thus each summand of \(\Omega\) is a
+linear functional on a commutator evaluation, up to a scalar.
+For \(\Theta\) we have, with the order \(0123456\),
+\begin{equation}\label{theta-eval}
+ \Theta=\sum_{i=0}^6u_i\mathsf U_i
+        -\sum_{0\le i<j\le6}(u_iv_j+u_jv_i)\mathsf T_{ij}.
+\end{equation}
+Here we read the coordinates of Section~\ref{eval} on words
+with the indicated order of labels. With one module input, the
+chains in the first line of \eqref{theta} give exactly the first
+sum. With two module inputs, let \(a=|s|\), \(b=|t|\), so \(a+b=5\).
+If the left chain starts with \(p_0\) and the right chain with
+\(q_0\), the coefficient in \eqref{ki} satisfies
+\[
+  k_a/k_5=(-1)^{\binom b2}=\eta_b .
+\]
+The sign of the concatenation of the distinguished letters followed
+by the two lists of vector inputs is \(\sgn(ijst)\).
+The normalization of \(\mathsf T_{ij}\) divides by \(-k_5\),
+which accounts for the minus sign in \eqref{theta-eval}.
+When the two chains occur in the opposite order, one can interchange
+them at the root using anticommutativity, since
+\((-1)^{ab}\eta_a=\eta_b\). Also
+\(\mathsf T_{ji}=\mathsf T_{ij}\) in degree seven. This proves
+\eqref{theta-eval}.
+
+This argument works after a field extension of degree at most two.
+It shows directly that \(\lambda\) kills all consequences of the
+Malcev identity in the specified multidegree. We include a separate
+integer check of this fact together with the checks of the four
+defining relations.
+
+\subsection{The integer calculation}
+\begin{lem}\label{check}
+The functional \(\lambda\) annihilates the ideal of \(F\) generated
+by all values of \eqref{sagle} and the four elements
+\(p_{01},p_{23},j_{124},j_{034}\). Moreover,
+\(\lambda(\pol)=-144\).
+\end{lem}
+
+\begin{proof}
+We give the exhaustive calculation. A context on a set \(I\)
+is a binary word on \(I\) and a single placeholder. Work up to
+sign by keeping the placeholder on the left along its path to the
+root. For a linear combination \(r\) on letters disjoint from \(I\),
+write \(\cR(r,I)\) for the list obtained by filling the placeholder
+with \(r\). In particular \(\cR(r,\varnothing)=[r]\).
+Use concatenation of lists in the following recursions. The initial
+case for \(\cW\) is a single leaf.
+\begin{align*}
+ \cW(I)&=\coprod_{\substack{\varnothing\ne A\subsetneq I\\
+                          m(A)<m(I\setminus A)}}
+       [\,xy:x\in\cW(A),\ y\in\cW(I\setminus A)\,],
+       && |I|>1,\\
+ \cR(r,I)&=\coprod_{\varnothing\ne A\subseteq I}\ \coprod_{w\in\cW(A)}
+       \cR(rw,I\setminus A), && I\ne\varnothing .
+\end{align*}
+These lists exhaust the required cases by splitting a tree at the root
+in the first recursion and by following the path from the placeholder
+in the second.
+
+For the four given relations use \(\cR(r,E\setminus\operatorname{supp}r)\).
+For \eqref{sagle} take every ordered tuple of four disjoint nonempty
+subsets of \(E\), with the first mask smallest among the four. This
+last restriction is legitimate because \(S\) is invariant under cyclic
+rotation in an anticommutative algebra. Choose a word on each subset,
+form \(S\) on these four words, and apply \(\cR\) with the unused
+letters. These are all the required tests by multilinearity and
+the multigrading. In particular a repeated letter in any of the
+input words or in the surrounding context gives zero automatically.
+
+The following are the results of the integer sums
+\eqref{omega}--\eqref{lambda}. The last column is the sum of the
+squares of the integer values before passing to \(k\).
+\[
+\begin{array}{c|r|r}
+\text{relation}&\text{number of tests}&\sum\lambda^2\\ \hline
+ S&18900&0\\
+ p_{01}&945&0\\
+ p_{23}&945&0\\
+ j_{124}&105&0\\
+ j_{034}&105&0
+\end{array}
+\]
+In each of the last two rows the pair
+\((\Omega,\Theta)\) has value \((0,0)\) in \(45\) contexts and
+\(\pm(72,8)\) in the remaining \(60\). In each product row both
+functionals vanish separately. For clarity, pseudocode for the
+largest row is given below.
+Here \(\operatorname{val}\) orients each tree at every node and
+sums the values \eqref{lambda} with the resulting signs and coefficients.
+\begin{verbatim}
+for I in subsets(E) with |I| >= 4:
+    for (A,B,C,D) in ordered partitions of I into four blocks:
+        if min(mask(A),mask(B),mask(C),mask(D)) != mask(A): continue
+        for (a,b,c,d) in W(A) x W(B) x W(C) x W(D):
+            r = ((a*b)*c)*d + ((b*c)*d)*a + ((c*d)*a)*b
+                + ((d*a)*b)*c + (b*d)*(a*c)
+            for t in R(r,E minus I): check val(t) == 0
+\end{verbatim}
+In the order of \eqref{P}, including the displayed signs, the values
+are
+\[
+ \begin{array}{c|rrrrrrr}
+ \text{term}&1&2&3&4&5&6&7\\ \hline
+ \Omega&0&0&0&0&-72&0&-72\\
+ \Theta&0&0&0&0&0&0&0
+ \end{array}
+\]
+Indeed every word in these terms has three disjoint nontrivial
+subwords, so neither kind of chain in \eqref{theta} can contribute.
+The accompanying program implements the recursions and checks the
+seven signed values of \(\lambda\) individually. No rank calculation or reduction
+modulo a prime is used for this lemma.
+\end{proof}
+
+\subsection{The quotient defined by the functional}
+In the rest of the paper \(M\) will denote the algebra constructed
+below.
+
+For a context \(C\) allow any word in the generators with one
+placeholder, including the placeholder alone. Define
+\[
+ I_\lambda=\{w\in F:\lambda(C[w])=0\text{ for every such }C\},
+ \qquad M=F/I_\lambda .
+\]
+This is an ideal, since inserting a product with a fixed word amounts
+to composing contexts. It is multigraded. Indeed the multidegree
+of a fixed context can bring at most one multidegree of \(w\) to
+\((1,\ldots,1)\). The ideal contains all words with a repeated
+letter. It also contains the ideal of Lemma~\ref{check}, since
+inserting an element of that ideal in a context leaves it there.
+In particular \(M\) is a finite-dimensional Malcev algebra, and
+\(M^{\langle8\rangle}=0\).
+
+The images of the generators satisfy the hypotheses of
+\eqref{implication}. The conclusion fails, since the empty context
+gives \(\lambda(\pol)=-144\ne0\) in \(k\). Hence
+\(\pol\notin I_\lambda\) and \(M^{\langle7\rangle}\ne0\).
+Every homomorphism \(M\to A^-\) kills this same nonzero element,
+by Proposition~\ref{quasi}. Likewise the Malcev algebra presented
+by the seven generators and just the four relations of
+\eqref{implication} is nonspecial, since it maps onto \(M\) and
+the specified polynomial survives this map.
+
+For the dimension, let \(I\ne\varnothing\) be a subset of \(E\).
+The dimension in this multidegree is exactly the rank of
+\begin{equation}\label{contextmatrix}
+ \big(\lambda(C[w])\big)_{w,C},
+ \qquad w\in\cW(I),\qquad
+ C\in\cR(\square,E\setminus I),
+\end{equation}
+where \(\square\) is the placeholder. This follows from the definition
+of \(I_\lambda\) as the common kernel of the column functionals.
+The matrix has \((2|I|-3)!!\) rows and \((13-2|I|)!!\) columns,
+with \((-1)!!=1\). Summing the ranks over the rationals for each size gives
+\[
+\begin{array}{c|rrrrrrr|r}
+ |I|&1&2&3&4&5&6&7&\text{total}\\\hline
+ \text{dimension}&7&19&87&208&57&7&1&386 .
+\end{array}
+\]
+For reproducibility, reduce one integer row at a time. If its first
+nonzero entry is in column \(i\) already used by a pivot row \(v\),
+replace the row \(w\) by \(v_iw-w_i v\) and divide by the gcd of
+its entries if it is nonzero. Otherwise retain the new pivot or
+discard the zero row. This computes the rational rank exactly.
+We verify that these dimensions hold over every field in the
+statement of Theorem~\ref{mainB}. For each of the \(127\) matrices
+in \eqref{contextmatrix}, let \(r\) be its rational rank. Choose
+an \(r\)-rowed minor by elimination modulo \(5\) and compute its
+absolute determinant \(d\) over the integers. If \(d\) has a prime
+divisor greater than three, use the least such prime to choose
+another \(r\)-rowed minor and replace \(d\) by the greatest common
+divisor of the two absolute determinants. For \(r=0\) we use the
+empty determinant. The exact calculation gives
+\[
+ \begin{array}{c|rr}
+ \text{number of minors used}&1&2\\ \hline
+ \text{number of matrices}&90&37
+ \end{array}
+ \qquad
+ \prod_{\varnothing\ne I\subseteq E} d_I=2^{643}3^{320},
+\]
+where \(d_I\) denotes the final value of \(d\). Thus for each
+\(I\) at least one of the selected minors remains nonzero in \(k\).
+All larger minors vanish over the integers. This proves the
+dimension assertion, including the fact that seven generators are
+necessary for this example, since \(\dim M/M^2=7\).
+
+\subsection{A special algebra mapping onto the example}
+It remains to prove the quotient assertion of
+Theorem~\ref{mainB}\textup{(i)}. By \eqref{omega} and
+\eqref{theta-eval} there are a finite-dimensional alternative
+\(k\)-algebra \(C\), elements \(b_0,\ldots,b_6\in C\), and a
+\(k\)-linear functional \(\ell:C\to k\) such that
+\[
+ \lambda(w)=\ell\big(w(b_0,\ldots,b_6)\big)\qquad (w\in\cW(E)),
+\]
+where the words on the right are evaluated in \(C^-\).
+Indeed, take the direct product of the alternative algebras
+occurring in these evaluations and take the corresponding linear
+combination of the coordinate functionals. If a cube root of unity
+has been adjoined, restrict scalars to \(k\) and compose with a
+\(k\)-linear projection onto \(k\) fixing \(1\).
+
+Let \(D_+\) be the ideal generated by \(t_0,\ldots,t_6\) in
+\[
+ k[t_0,\ldots,t_6]/(t_0^2,\ldots,t_6^2).
+\]
+Since \(D_+\) is commutative and associative, \(C\otimes_k D_+\)
+is alternative. Consider the homomorphism
+\[
+ \psi:F\longrightarrow (C\otimes_k D_+)^-,\qquad
+ x_i\longmapsto b_i\otimes t_i .
+\]
+For every \(f\in F\), the value \(\lambda(f)\) is obtained by
+applying \(\ell\) to the coefficient of \(t_0\cdots t_6\) in
+\(\psi(f)\). If \(\psi(f)=0\), the same is true after inserting
+\(f\) in any context. Hence \(\ker\psi\subseteq I_\lambda\).
+The special algebra \(\psi(F)\) maps onto \(M\). All its products
+of length eight or more vanish since \(D_+^8=0\), and it has class
+seven since its quotient \(M\) has class seven. This proves
+Theorem~\ref{mainB}\textup{(i)}.
+
+\section{The Sharp Nilpotency Bound}\label{length}
+
+We now prove Theorem~\ref{mainB}\textup{(ii)}. Let
+\(B=\Mal_k(V)\) and \(T=\Alt_k(V)\) be the free Malcev and
+alternative algebras on a vector space \(V\), respectively, and let
+\(f:B\to T^-\) be the natural homomorphism. In characteristic
+zero Theorem~\ref{main} gives the following lemma in all degrees.
+For use in arbitrary characteristic different from \(2\) and \(3\)
+we give a separate verification through degree six.
+
+\begin{lem}\label{integral}
+Let \(k\) be a field of characteristic different from \(2\) and \(3\).
+The natural homomorphism \(f:\Mal_k(V)\to\Alt_k(V)^-\) is
+injective through degree six.
+\end{lem}
+\begin{proof}
+We give an integral verification valid in all the stated
+characteristics. On \(n\) distinct letters, \(1\leq n\leq6\), consider
+the \(b=(2n-3)!!\) oriented words of Section~\ref{certificate}.
+Use the matrix of all the Sagle relations in contexts, as in
+Lemma~\ref{check}. Choose an \(r\times r\) minor \(\mathcal S_n\) as described
+below. On the \(b-r\) remaining columns form an evaluation matrix
+using the following rows.
+\begin{enumerate}
+\item Expand in associative commutators, taking coefficients
+of associative words beginning with \(x_0\).
+\item Use the product \eqref{fano} on basis vectors and take
+the sum of the output coordinates. These are commutator evaluations
+up to the factor \(2^{1-n}\). To specify the list of inputs start
+with \(h=1\) and choose the successive indices in \(\{1,\ldots,\min(h,7)\}\),
+doubling \(h\) whenever the chosen index is \(h\).
+\item For \(n=6\) append the rows
+\(\mathsf U_0,\ldots,\mathsf U_5\) and \(\mathsf T_{01}\) of
+Section~\ref{eval}, with labels \(0,\ldots,5\). The calculation
+there applies over any extension containing a primitive cube root
+of unity. All normalizing factors are units in that extension,
+and the normalized coefficients are integers read in the base field.
+Explicitly the first six rows are the signed chains starting at a fixed
+letter. In the final row the two chains must start with \(0\) and \(1\).
+Order them this way using skew symmetry at the root. If the right
+chain has \(j\) further letters, multiply the sign of the concatenated
+lists of further letters by \((-1)^{\binom j2}\), as follows
+from \eqref{ki} with \(d=4\).
+\end{enumerate}
+Choose a square minor \(\mathcal A_n\) on all \(b-r\) evaluation columns.
+The following table records the absolute determinants. In degree
+six the selected evaluation rows consist of \(120\) associative rows,
+\(84\) octonion rows, five of the six \(\mathsf U_i\) and \(\mathsf T_{01}\).
+\[
+\begin{array}{c|r|rr|rr}
+ n& b&r&|\det \mathcal S_n|& b-r&|\det \mathcal A_n|\\\hline
+ 1&1&0&1&1&1\\
+ 2&1&0&1&1&1\\
+ 3&3&0&1&3&3\\
+ 4&15&5&1&10&3^4\\
+ 5&105&61&2&44&2\cdot3^{24}\\
+ 6&945&735&2^{23}3^3&210&2^{17}3^{101}
+\end{array}
+\]
+Here the determinant of the empty matrix is \(1\).
+The accompanying program scans the rows in the prescribed order,
+retaining the rows that increase rank modulo \(5\) and using the
+greatest available nonzero column as pivot. The pivot columns in
+the first scan specify the columns of \(\mathcal S_n\). In each scan it then
+takes the selected rows and columns of the original integer matrix
+and computes the determinant by exact elimination. In particular
+the prime \(5\) serves only to choose the minors.
+Both determinants are units over \(k\). The first gives the upper
+bound \(b-r\) on the dimension of the multilinear component and the
+second gives the same lower bound on its image under \(f\).
+
+The defining relations of both free algebras can be given in
+multilinear form, so the free algebras and the map \(f\) are
+multigraded, even over a finite field. For a multihomogeneous element whose
+multiplicities have invertible factorials, complete polarization
+and restitution reduce the assertion to the multilinear case.
+Polarization can be performed by inclusion and exclusion, also
+over finite fields. The only remaining cases through degree six
+are in characteristic five. Words of length at least two in one
+letter vanish. In multidegree \((5,1)\) every word is zero or,
+up to sign, the chain \(yR_x^5\), since any subtree involving only
+\(x\) has to be a single letter. The coefficient of \(yx^5\) in the
+associative expansion of this chain is \(1\). This proves the lemma.
+\end{proof}
+
+\subsection{The ideal generated by the defining relations}
+Let \(K\) be an ideal of \(B\), and let \(\mathfrak a\) be the ideal
+of \(T\) generated by \(f(K)\). Write \(J_a(u)=a\circ u\) and
+\(d_a(u)=[a,u]\) in an alternative algebra. We reserve \(J_a\)
+with a subscript for Jordan multiplication.
+
+\begin{lem}\label{strings}
+The ideal \(\mathfrak a\) is spanned by the strings
+\begin{equation}\label{string}
+ J_{f(b_1)}\cdots J_{f(b_{m-1})} f(b_m),\qquad b_i\in B,
+ \qquad\text{some }b_i\in K .
+\end{equation}
+The inputs of a string may be reordered modulo a sum of shorter
+strings still having an input in \(K\). Each correction replaces
+some inputs by bracket words using each of them exactly once.
+\end{lem}
+\begin{proof}
+For left and right multiplication \(L_a,R_a\) in \(T\), alternativity
+gives
+\[
+ L_{ab}=L_aL_b-R_bL_a+L_aR_b,\qquad
+ R_{ab}=R_bR_a-L_aR_b+R_bL_a .
+\]
+Thus stability under left and right multiplication by generators
+suffices for a subspace to be an ideal. These operators are linear
+combinations of \(J_a,d_a\). By Lemma~\ref{alt} and its proof,
+\[
+ [d_a,J_b]=J_{[a,b]},\qquad
+ 4[J_a,J_b](u)=[[a,b],u]-\tfrac13J(a,b,u).
+\]
+Commute the operators \(d_a\) to the right until they act on the
+last input, combining elements of \(f(B)\) by brackets. This proves
+the spanning assertion. To interchange adjacent Jordan operators use
+the second identity. Its right side is a sum of compositions of
+commutator operators, which can be moved to the right as before,
+decreasing the number of inputs by two. The last two inputs may be
+interchanged by commutativity of \(\circ\). Each bracket involving
+the marked input is the image of a bracket in \(K\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mainB}\textup{(ii)}]
+Choose a vector space complement \(V\) of \(L^2\) in \(L\).
+It generates \(L\). Indeed, write each element as an element of \(V\)
+plus a sum of products and repeat in every factor still outside \(V\).
+At each step the unresolved terms increase in length and those of
+length at least seven vanish. We have \(L=B/K\) with
+\[
+ B^{\langle7\rangle}\subseteq K\subseteq B^2.
+\]
+It suffices to show that \(f(b)\in\mathfrak a\) implies \(b\in K\).
+Projecting to the free associative algebra and taking the degree-one
+part shows first that \(b\in B^2\).
+
+\smallskip
+\noindent\emph{Removing inputs of degree one.}
+Choose an ordered basis of \(V\). Split each input outside \(K\)
+in \eqref{string} according to \(B=V\oplus B^2\). By
+Lemma~\ref{strings}, put all basis letters on the outside in fixed
+order and all inputs from \(B^2\) on the inside. Apply the same
+procedure to the shorter correction terms. Each inner string
+contains a \(K\)-input.
+
+For each basis letter \(x\) introduce an independent central
+indeterminate \(s_x\). Evaluate in the polynomial extension of the
+unitization of \(T\) at \(x+s_x1\). The substitution is formal, so coefficient comparison is valid even if \(k\) is finite. It fixes all \(f(B^2)\) and
+changes each outer operator to \(J_x+s_x\mathrm{Id}\).
+For a fixed multiset of outer letters the ordered outer operator
+is the same. Group the inner values for that multiset into a single
+sum. At the highest positive total degree in the \(s_x\)'s, the
+coefficient of each monomial is precisely this sum for the
+corresponding multiset. Since \(f(b)\) is fixed, all these sums vanish.
+Thus the corresponding groups can be dropped entirely. Descending
+in the number of outer letters leaves only strings with all inputs
+in \(B^2\).
+
+\smallskip
+\noindent\emph{The remaining strings.}
+The anti-involution of \(T\) reversing products and sending each
+generator \(x\) to \(-x\) acts by \(-1\) on \(f(B)\) and by
+\((-1)^m\) on \eqref{string}. Take the skew part of the equality.
+Only odd \(m\) remain. Terms with \(m=1\) belong to \(f(K)\).
+Reorder the terms of length three by averaging over all permutations
+of the three inputs. The corrections belong to \(f(K)\) by
+Lemma~\ref{strings}. Hence for some \(k_0\in K\), modulo terms of
+degree at least seven in \(T\), \(f(b-k_0)\) is a sum of fully
+symmetrized Jordan triples of elements in \(f(B_2)\), where \(B_2\)
+denotes the homogeneous component of degree two. Indeed every input
+has degree at least two, so only its quadratic part can contribute
+in a triple, and the terms of length at least five have degree at
+least ten. We take quadratic parts only to compute the triples,
+without assuming that \(K\) is homogeneous.
+
+These triples define a linear map on \(\Sym^3(B_2)\). Let \(\xi\)
+be the sum of their input tensors. Pass to the unital tensor
+algebra on \(V\) with the coproduct making each generator primitive.
+Every commutator word is primitive there. In the threefold coproduct
+project to multidegree \((2,2,2)\). The left side gives zero and
+terms of degree at least seven cannot contribute. The image of
+a triple on \(u,v,w\in B_2\) is the sum of all six tensors permuting
+\(u,v,w\), regarded as quadratic associative commutators.
+Indeed each of the three primitive factors must go to a different
+tensor position, regardless of their order in a product.
+This map on \(\Sym^3(B_2)\) is injective, since
+\(B_2=\Lambda^2V\) embeds by \(x\wedge y\mapsto x\otimes y-y\otimes x\)
+and \(6\) is invertible. Thus \(\xi=0\), so the original symmetrized
+sum vanishes in \(T\) as well.
+
+It follows that \(f(b-k_0)\) vanishes through degree six.
+By Lemma~\ref{integral}, \(b-k_0\in B^{\langle7\rangle}\subseteq K\).
+The induced map \(B/K\to(T/\mathfrak a)^-\) is therefore injective.
+\end{proof}
+
+The following result completes the proof of Theorem~\ref{mainB}.
+
+\begin{cor}\label{minimal}
+The algebra \(M=F/I_\lambda\) of Section~\ref{certificate}
+has a unique minimal nonzero ideal
+\[
+ Z=M^{\langle7\rangle}=k\overline{\pol}.
+\]
+It annihilates \(M\). Every proper quotient of \(M\) is special.
+The intersection of the kernels of all homomorphisms from \(M\)
+to alternative commutator algebras is exactly \(Z\).
+\end{cor}
+\begin{proof}
+The matrix for the full set of labels has just one column,
+which is nonzero by Lemma~\ref{check}. Thus \(Z=k\overline{\pol}\)
+and \(ZM=0\) by the length bound. Take a nonzero element \(b\) of
+an ideal and a nonzero multihomogeneous component \(b_I\) of least
+total degree. By \eqref{contextmatrix} some context on \(E\setminus I\)
+sends \(b_I\) to a nonzero element of \(Z\). It kills every other
+component of \(b\). Higher degrees give length at least eight, and
+a different support of the same size forces a repeated letter.
+Thus the ideal contains \(Z\). Now apply Theorem~\ref{mainB}\textup{(ii)}
+to each proper quotient.
+
+Every homomorphism under consideration kills \(Z\) by
+Proposition~\ref{quasi}. Conversely the projection \(M\to M/Z\)
+followed by a special embedding has kernel exactly \(Z\).
+This intersection is also the kernel of the universal map, since
+one obtains the universal alternative envelope from the free
+alternative algebra on the vector space \(M\) by imposing
+\(x*y-y*x=[x,y]_M\) for all \(x,y\in M\).
+\end{proof}
+
+\begin{rem}
+The obstruction in \eqref{implication} depends on relations among the
+inputs. It does not furnish a polynomial identity of all alternative
+commutator algebras. In fact the summand \(\Omega\) in
+Section~\ref{certificate} already evaluates \(\pol\) nontrivially
+on a linear combination of octonion tests. The embedding problem for
+free algebras and the one for their quotients are consequently
+distinct here.
+\end{rem}
+
+\appendix
+\section{Finite Rank Calculations}\label{app}
+
+The first two calculations in this appendix use the programs
+\texttt{verify\_small.cpp} and \texttt{verify\_profiles.cpp},
+respectively. All ranks used in these calculations
+are one-sided bounds, and both directions are specified below.
+No conclusion about a characteristic-zero kernel is inferred just
+from the vanishing of a modular kernel.
+
+\subsection{Ordinary multilinear components}
+Run \texttt{verify\_small.cpp} with assertions enabled.
+On each nonempty subset \(S\) of the labels, start with formal
+anticommutative products of retained basis words on complementary
+nonempty subsets, using one order for each pair. Evaluate
+\eqref{sagle} and, when required, the polarization
+\[
+ D(ab,c,d)e+D(ab,c,e)d+D(ad,b,e)c+D(ae,b,d)c .
+\]
+Use disjoint blocks and already retained words as inputs. In the
+Lie case use Jacobi in place of \eqref{sagle}. Reduce the rows
+modulo \(251\), keep the nonpivot products and record the reductions
+of the others. The number of columns and pivot rows at each step
+are as follows.
+\[
+\begin{array}{c|rr|rr|rr}
+ &\multicolumn{2}{c|}{A}&\multicolumn{2}{c|}{A/B_0}
+ &\multicolumn{2}{c}{M}\\
+ n&\#\mathrm{col}&\mathrm{rank}&\#\mathrm{col}&\mathrm{rank}
+   &\#\mathrm{col}&\mathrm{rank}\\\hline
+2&1&0&1&0&1&0\\
+3&3&0&3&1&3&0\\
+4&15&5&11&5&15&5\\
+5&80&46&50&36&80&36\\
+6&444&324&214&178&504&294\\
+7&2604&2150&966&876&3444&2332
+\end{array}
+\]
+For the lower bounds in Lemma~\ref{finite} the retained words are
+evaluated at basis vectors with oriented multiplication triples
+\[
+ 123,\quad145,\quad176,\quad246,\quad257,\quad347,\quad365.
+\]
+Use just \(123\) in dimension three. Each nonzero result has index
+the bitwise exclusive-or of the input indices. Taking the corresponding
+coordinate gives an integer row of evaluations. With a fixed seed
+the program finds full column rank modulo \(251\) in both cases,
+giving the required rational lower bounds.
+
+To justify the upper bounds, consider the unreduced space on all
+binary words, with the integer matrix of the defining multilinear
+relations inserted in all contexts. Its rank over \(\mathbb Q\) is
+at least its rank modulo the prime. Every reduction in the program
+is a consequence over the finite field of these rows. This follows
+inductively because replacing either child by its recorded reduction
+uses a relation in a context. It is immaterial if some rows at the last
+stage are omitted. Thus the retained column count after elimination
+is an upper bound on the rational quotient dimension. No modular
+choice of basis is assumed to lift.
+
+\subsection{Signed profiles}
+The file \texttt{verify\_profiles.cpp} checks \eqref{profiles} modulo
+\(127\), independently of the preceding file. Here is the reduction
+from a signed projection to a much smaller calculation.
+
+Use one letter per block, even for a positive block and odd for
+a negative block. Write \(|u|\in\{0,1\}\) for the sum of the parities
+in \(u\) modulo two. To pass from a repeated-letter word to its
+multilinear projection, replace each even letter by the sum of
+its distinct copies. Replace an odd letter by the sum of its copies
+times distinct exterior generators, ordered consecutively by block.
+Take the coefficient multilinear in the copies and use the fixed
+order of all exterior generators. This is precisely block
+symmetrization or alternation, up to an overall sign for the order
+of the odd occurrences in the word. These coefficients span the signed
+profile. Interchanging homogeneous subwords now contributes
+\((-1)^{|u||v|}\) in addition to the sign coming from anticommutativity.
+
+For clarity, the program uses the rule
+\[
+ uv=-(-1)^{|u||v|}vu.
+\]
+In the row \eqref{sagle}, assign the left side the factor
+\((-1)^{|b||c|}\) and the first right term the factor \(1\).
+At each cyclic shift multiply the preceding right factor by
+\((-1)^{|a|(|b|+|c|+|d|)}\), with \(a\) the entry moved past the other
+three. These are exactly the signs of the preceding coefficient
+extraction. The computation proceeds by submultidegree as in the
+first file. Equivalently take the integer presentation on all
+repeated-letter words by these signed relations in contexts. Its
+quotient maps onto the corresponding signed projection by the
+coefficient extraction just described. The signed relations vanish
+after extracting because the ordinary identities hold with exterior
+coefficients reordered. Thus the modular dimension bound on this
+presentation is enough. One can also see compatibility with contexts
+by summing over the ways of allocating the distinct copies to their
+two children, with the exterior shuffle sign.
+
+For the lower bounds the retained words are used only as a list of
+test polynomials. First expand \(uv-(-1)^{|u||v|}vu\) recursively in
+the tensor algebra on the letters. Its word coefficients are rows of
+the associative test. To see this directly in the multilinear
+description, fix one ordering of the distinct copies in a given
+associative word. Its coefficient in the polarization is the
+corresponding repeated-letter coefficient times the sign of that
+ordering of the odd copies. Thus this test factors through the
+ordinary associative evaluation.
+
+For the other rows evaluate on \(O_7\) tensored with an exterior
+algebra. Assign an even letter a vector and an odd letter a sum of
+vectors times its disjoint exterior generators. Use the cross product
+on the vector factors and exterior multiplication on the coefficients.
+Taking the coefficient of the full exterior product evaluates the
+same signed polarization on \(O_7\), up to the fixed factorials for
+the even blocks. These factorials are invertible here. In particular
+this is the same projection in both tests. The program uses the
+oriented triples above and a fixed seed for sampling. The generators
+are the standard \texttt{mt19937} with seeds \(42\) for the ordinary
+calculations and \(2026\) for the signed calculations. It stacks the
+new rows with the associative rows. Every chosen coefficient can be
+lifted to an integer, and a nonzero minor modulo \(127\) gives a
+nonzero minor in characteristic zero. The numbers \(s,t\) are the
+attained ranks. Random sampling only supplies rows and no probabilistic
+upper estimate is used.
+
+\subsection{The candidate in degree ten}
+The program \texttt{verify\_candidate.cpp} uses the same signed
+presentation in profile \((-4,2,2,2)\), now over \(\mathbb F_{251}\).
+For clarity, write
+\[
+ \begin{aligned}
+ J_s(u,v,w)&=(uv)w+(-1)^{|u|(|v|+|w|)}(vw)u
+                    +(-1)^{|w|(|u|+|v|)}(wu)v ,\\
+ D_s(u,v,w)&=J_s(u,v,w)+3u(vw).
+ \end{aligned}
+\]
+For \(x\) odd and \(a,b,c\) even the program forms
+\[
+ \begin{aligned}
+  v&=D_s(bc,bc,x)-D_s(b,xc,bc),\\
+  \sigma&=J_s(D_s(vx,x,a),a,x)+J_s(D_s(va,x,a),x,x).
+ \end{aligned}
+\]
+Here \(\sigma\) is the superization of a single summand of \(S_{10}\)
+in Remark~\ref{candidate}. The alternating sum introduces the
+factor \(4!\). Direct reduction of \(\sigma\) by the signed relations
+leaves the zero row. As a separate check, the dimension and
+evaluation bounds in the notation of \eqref{profiles} are
+\[
+  u=2029,\qquad s=1884,\qquad t=2029.
+\]
+These bounds hold over that field itself. The two evaluations satisfy
+the signed relations and therefore separate the whole signed quotient.
+A summand of the candidate with the four alternating slots replaced by
+one odd letter and \(a,b,c\) even has zero associative evaluation since
+it is a sum of Jacobians. Its exterior-coefficient evaluation in \(O_7\)
+vanishes by the same cancellation in \eqref{g}, using \eqref{cross},
+whose formulas hold over \(\mathbb F_{251}\). Thus it vanishes in
+the signed quotient. The block factorials are units. In particular the
+reported nonzero superization in~\cite[p.~19]{Abstract17} and~\cite[slide 16]{BFSS} is not reproduced
+for the printed expression. The calculation over \(\mathbb F_{251}\)
+is independent of the characteristic-zero proof.
+
+\subsection{Integer determinants}
+The program \texttt{verify\_malcev\_embedding.py} checks the six
+polarizations, the \(21000\) equations of Lemma~\ref{check}, the
+seven signed terms of \(\pol\), the ranks in \eqref{contextmatrix}
+and the determinants in Lemma~\ref{integral}. We specify the order
+used to select the minors, so that the tables can be reproduced
+without the program.
+
+In the recursion for \(\cW\) order the left subsets by increasing
+mask. In \(\cR\) use decreasing masks for the subset appended at
+each step. For a Sagle row choose the union of its four inputs by
+increasing mask and then the ordered blocks lexicographically by
+mask, with the first block of least mask. Use lexicographic order
+in products of lists. In the associative and octonion evaluations
+of Lemma~\ref{integral} use lexicographic order on the specified
+words and input tuples. Keep rows increasing the rank over the
+indicated prime field and pivot at the greatest remaining nonzero
+column. For each selected square submatrix compute the absolute
+determinant over the integers. For example, if the pivot \(x\)
+in row \(v\) is used to eliminate \(y\) in row \(w\), put
+\(g=\gcd(x,y)\), \(a=x/g\), \(b=y/g\), and replace \(w\) by
+\((aw-bv)/h\), where \(h\) is the gcd of the entries of \(aw-bv\).
+Multiply the running correction factor by \(h/|a|\) and include
+\(|x|\) on expanding along the cleared column. The empty determinant
+is one. This gives the exact absolute determinant independently
+of the order of elimination.
+
+Finally, \texttt{verify\_exterior.py} evaluates commutators directly
+from the multiplication in \(C_d\). Each coefficient in
+\(\mathbb Z[\omega]\) is stored as a pair of integers using
+\(\omega^2=-1-\omega\). Multiplying the predicted coordinates by
+their normalizing factors avoids division. This checks the seven
+exterior evaluation rows used in degree six on all \(945\) words,
+and all \(7+\binom72\) coordinates and \eqref{theta-eval} in degree
+seven on all \(10395\) words.
+
+\subsection{Running the programs}
+With Python 3.10 or later and a C++17 compiler supporting the GCC
+integer built-ins, run the following commands in the directory
+containing the supplementary files.
+\begin{verbatim}
+python3 verify.py --candidate --second-prime
+python3 verify_malcev_embedding.py
+python3 -B verify_exterior.py
+\end{verbatim}
+The first command checks the character averages and the coverage
+of all \(22+30+42\) partitions in degrees eight to ten. It compiles
+and runs the two main rank calculations with their indicated primes
+and repeats them modulo \(113\). It also runs the separate calculation
+for the degree-ten expression modulo \(251\). The last two commands
+use only the Python standard library. No precomputed matrices are
+required.
+
+\section*{Declaration of AI use}
+OpenAI's ChatGPT was used in developing the mathematical arguments,
+constructing the example, writing and running the verification programs,
+searching the literature, and drafting and editing the manuscript.
+Responsibility for the mathematical statements, the computations and
+the references rests with the authors.
+
+\begin{thebibliography}{999}
+
+\bibitem{BU}
+M.~R. Bremner and H. Usefi,
+\textit{Enveloping algebras of the nilpotent Malcev algebra of dimension five},
+Algebr. Represent. Theory \textbf{13} (2010), no.~4, 407--425.
+
+\bibitem{Abstract17}
+A.~A. Buchnev, V.~T. Filippov, I.~P. Shestakov and S.~R. Sverchkov,
+\textit{On a problem of Malcev: the Poincar\'e--Birkhoff--Witt theorem
+fails for Malcev algebras}, in \textit{International Conference
+``Mal'tsev Meeting'', November 20--24, 2017, Collection of Abstracts},
+Sobolev Institute of Mathematics and Novosibirsk State University,
+Novosibirsk, 2017, 18--19.
+\url{https://old.math.nsc.ru/conference/malmeet/17/malmeet17.pdf}.
+
+\bibitem{BFSS}
+A.~A. Buchnev, S.~R. Sverchkov, V.~T. Filippov and I.~P. Shestakov,
+\textit{The Malcev problem: the Poincar\'e--Birkhoff--Witt theorem
+fails for Malcev algebras} (in Russian), Mal'tsev Meeting,
+Novosibirsk, 2017, lecture slides.
+\url{https://old.math.nsc.ru/conference/malmeet/17/pl-16.pdf}.
+
+\bibitem{Fil79}
+V.~T. Filippov,
+\textit{Nilpotent ideals in Mal'cev algebras} (in Russian),
+Algebra i Logika \textbf{18} (1979), no.~5, 599--613.
+
+\bibitem{Fil82}
+V.~T. Filippov,
+\textit{Prime Mal'tsev algebras},
+Math. Notes \textbf{31} (1982), no.~5, 341--345.
+
+\bibitem{Fil83}
+V.~T. Filippov,
+\textit{Imbedding of Mal'tsev algebras in alternative algebras}
+(in Russian), Algebra i Logika \textbf{22} (1983), no.~4, 443--465.
+
+\bibitem{Fil88}
+V.~T. Filippov,
+\textit{A \(T\) ideal of a Mal'tsev algebra},
+Siberian Math. J. \textbf{29} (1988), no.~3, 456--462.
+
+\bibitem{Fil92}
+V.~T. Filippov,
+\textit{On the ``measure of being non-Lie'' of Mal'tsev algebras}
+(in Russian), Algebra i Logika \textbf{31} (1992), no.~2, 198--217.
+
+\bibitem{Kor}
+A.~I. Kornev,
+\textit{Free Malcev algebra of rank three},
+J. Algebra \textbf{405} (2014), 38--68.
+
+\bibitem{Ko}
+A.~I. Kornev,
+\textit{Embedding of Malcev and alternative algebras},
+J. Algebra \textbf{612} (2022), 55--76.
+
+\bibitem{Kuz}
+E.~N. Kuz'min,
+\textit{Mal'cev algebras and their representations} (in Russian),
+Algebra i Logika \textbf{7} (1968), no.~4, 48--69.
+
+\bibitem{Malcev}
+A.~I. Mal'tsev,
+\textit{Analytic loops} (in Russian),
+Mat. Sb. (N.S.) \textbf{36(78)} (1955), no.~3, 569--576.
+
+\bibitem{Pch}
+S.~V. Pchelintsev,
+\textit{Speciality of metabelian Mal'tsev algebras},
+Math. Notes \textbf{74} (2003), no.~2, 245--254.
+
+\bibitem{PS}
+J.~M. P\'erez-Izquierdo and I.~P. Shestakov,
+\textit{An envelope for Malcev algebras},
+J. Algebra \textbf{272} (2004), no.~1, 379--393.
+
+\bibitem{Sagle}
+A.~A. Sagle,
+\textit{Malcev algebras},
+Trans. Amer. Math. Soc. \textbf{101} (1961), no.~3, 426--458.
+
+\bibitem{SSW}
+S.~V. Sam, A. Snowden and J. Weyman,
+\textit{Homology of Littlewood complexes},
+Selecta Math. (N.S.) \textbf{19} (2013), no.~3, 655--698.
+Preprint version available at \url{https://arxiv.org/abs/1209.3509}.
+
+\bibitem{Sh}
+I.~P. Shestakov,
+\textit{Speciality problem for Malcev algebras and Poisson Malcev algebras},
+in \textit{Nonassociative Algebra and Its Applications}
+(S\~ao Paulo, 1998), Lecture Notes in Pure and Appl. Math. \textbf{211},
+Marcel Dekker, New York, 2000, 365--371.
+
+\bibitem{Sh03}
+I.~P. Shestakov,
+\textit{Free Malcev superalgebra on one odd generator},
+J. Algebra Appl. \textbf{2} (2003), no.~4, 451--461.
+
+\bibitem{Malta}
+I.~P. Shestakov, \textit{On speciality of Malcev algebras},
+in \textit{Noncommutative and Non-associative Structures, Braces and Applications},
+Il-Gzira, Malta, March 15, 2018, lecture slides.
+\url{https://u.math.biu.ac.il/~vishneu/Conferences/Malta2018/Slides/Malta2018-IS.pdf}.
+
+\bibitem{Emil}
+I.~P. Shestakov, \textit{Speciality problem for Malcev algebras},
+in \textit{Emil Artin International Conference, Abstracts},
+Yerevan, May 27--June 2, 2018, p.~123.
+
+\bibitem{SK}
+I.~P. Shestakov and A.~I. Kornev,
+\textit{On the radical of a free Malcev algebra},
+Proc. Amer. Math. Soc. \textbf{140} (2012), no.~9, 3049--3054.
+
+\bibitem{SZ}
+I. Shestakov and N. Zhukavets,
+\textit{Speciality of Malcev superalgebras on one odd generator},
+J. Algebra \textbf{301} (2006), no.~2, 587--600.
+
+\bibitem{Sve}
+S.~R. Sverchkov,
+\textit{Varieties of special algebras},
+Comm. Algebra \textbf{16} (1988), no.~9, 1877--1919.
+
+\end{thebibliography}
+\end{document}
