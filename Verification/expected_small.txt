@@ -1,0 +1,35 @@
+Seven-dimensional cross product
+degree 2  columns 1  rank 0  upper 1
+degree 3  columns 3  rank 0  upper 3
+degree 4  columns 15  rank 5  upper 10
+degree 5  columns 80  rank 46  upper 34
+degree 6  columns 444  rank 324  upper 120
+degree 7  columns 2604  rank 2150  upper 454
+degree 1  evaluation lower 1
+degree 2  evaluation lower 1
+degree 3  evaluation lower 3
+degree 4  evaluation lower 10
+degree 5  evaluation lower 34
+degree 6  evaluation lower 120
+degree 7  evaluation lower 454
+Three-dimensional cross product
+degree 2  columns 1  rank 0  upper 1
+degree 3  columns 3  rank 1  upper 2
+degree 4  columns 11  rank 5  upper 6
+degree 5  columns 50  rank 36  upper 14
+degree 6  columns 214  rank 178  upper 36
+degree 7  columns 966  rank 876  upper 90
+degree 1  evaluation lower 1
+degree 2  evaluation lower 1
+degree 3  evaluation lower 2
+degree 4  evaluation lower 6
+degree 5  evaluation lower 14
+degree 6  evaluation lower 36
+degree 7  evaluation lower 90
+Malcev upper bounds
+degree 2  columns 1  rank 0  upper 1
+degree 3  columns 3  rank 0  upper 3
+degree 4  columns 15  rank 5  upper 10
+degree 5  columns 80  rank 36  upper 44
+degree 6  columns 504  rank 294  upper 210
+degree 7  columns 3444  rank 2332  upper 1112
